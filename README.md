@@ -30,6 +30,8 @@ Product prices, variant choices and bundle contents live in `src/catalog.js`. Ca
 
 ## Configuration and handover
 
+- Start with the [independent review handover](CHATGPT_HANDOVER.md), [release status](PROJECT_STATUS.md), and [Codex Cloud setup](docs/CLOUD_SETUP.md).
+
 An empty GA4 ID and Instagram URL support local demonstration. Configure real values when the account owner is ready. A checkout uses a demonstration delivery profile. Each browser stores its own cart, wishlist, demo orders, preferences and imported aggregate reports.
 
 - Run the deployment and measurement setup using [Deployment guide](docs/DEPLOYMENT_GUIDE.md) and [GA4 setup](docs/GA4_SETUP.md).

@@ -1,5 +1,19 @@
 # Verification report
 
+## Migration audit
+
+| Command | Result |
+|---|---|
+| `npm.cmd ci --no-audit --no-fund` | Passed in a fresh local clone of the migration checkpoint. Installed 25 locked dependencies. |
+| `npm.cmd test` | 17 passed, 0 failed in the fresh clone. |
+| `npx.cmd --no-install tsc -p tsconfig.json` | Passed in the fresh clone. Covers TypeScript contracts, configs and browser specs. The initial PowerShell wildcard command failed to resolve the file list. The next attempt exposed missing Node declarations, now included in the lockfile. |
+| `npm.cmd run build` | Passed in the fresh clone. Dashboard assets remain separately bundled. |
+| `npm.cmd run test:e2e` | 12 passed, 0 failed. The production subpath test and 21 browser screenshots are included. |
+| `node tests/bi-browser.mjs` | Passed with the local Vite URL and installed Chromium. Checked 78 route/width combinations and selected interactions. |
+| `node scripts/profile-data.mjs` | Passed. Verified field-level regeneration of both detailed CSVs. |
+
+The repository does not configure a linter. Live Pages and GA4 need separate verification. Browser tests used Chromium. The evidence suite uses a fresh test context and generated demonstration order only.
+
 Executed on 2 December 2026 on Windows with Node 26.13.1, Vite 7.3.8 and Playwright Chromium.
 
 | Check | Result | Coverage |
