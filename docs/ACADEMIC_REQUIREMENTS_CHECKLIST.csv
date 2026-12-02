@@ -2,7 +2,7 @@
 "Original pseudo brand and logo","Implemented and tested","PixelMerch mark and local concept assets","public/branding; docs/IMAGE_SOURCES.md","Review branding in submission","Select logo variant","P1"
 "Educational disclaimer","Implemented and tested","Footer, About and demo checkout","src/main.jsx; src/shop.jsx; src/cart.jsx","Include evidence in report","Use checkout screenshot","P1"
 "Improved CIA 1 prototype","Partially implemented","Independent new store implements CIA 1 recommendations","docs/FEATURE_KPI_MAPPING.md","Original CIA 1 site comparison requires student evidence","Add original prototype screenshots if available","P1"
-"Public hosting","Blocked by external configuration","Pages-compatible build; see live status","PROJECT_STATUS.md","Verify production URL and submission access","Approve and check live site","P0"
+"Public hosting","Implemented and tested","Verified public GitHub Pages storefront and dashboard","PROJECT_STATUS.md","Record the live URLs in the submission","Include the verified storefront and dashboard links","P1"
 "GA4 integration","Partially implemented","Consent gate, environment variable and custom event","src/tracking.js; docs/GA4_SETUP.md","Verify a real stream","Configure ID and check DebugView","P0"
 "Website traffic collection","Blocked by external configuration","Empty actual dashboard and import templates","public/templates/traffic.csv","Collect and import genuine activity","Record dates and export reports","P0"
 "Social media account","Blocked by external configuration","Prepared handle, bio and avatar","docs/INSTAGRAM_HANDOVER.md","Create or approve owned account","Record profile URL","P0"

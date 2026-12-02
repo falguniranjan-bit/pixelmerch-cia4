@@ -1,5 +1,9 @@
 # Verification report
 
+## Public GitHub Pages verification
+
+On 2 December 2026, the deployed revision `082537c86190b1de3bffb7f14ba1846779ee0180` passed 10 Chromium storefront and dashboard tests at the public Pages origin. A separate live BI run passed 78 route and viewport combinations, plus filters, pricing, projection horizon and browser-local CSV persistence. All 29 files under public/ matched the deployed Git blobs byte for byte. Seven probes for environment files, Git configuration, private exports, handover documents and the review archive returned HTTP 404. The committed-source and served-code scans found no matching credential patterns. The clean browser session made no GA4 requests. [Deployment run](https://github.com/falguniranjan-bit/pixelmerch-cia4/actions/runs/46932827649)
+
 ## Migration audit
 
 | Command | Result |

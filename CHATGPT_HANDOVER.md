@@ -64,7 +64,7 @@ Public repository [falguniranjan-bit/pixelmerch-cia4](https://github.com/falguni
 
 ## L. Website hosting
 
-GitHub Pages manual deployment is configured. See PROJECT_STATUS.md for the definitive live URL and verification status. A public repository, local preview or successful build alone does not establish a hosted website.
+Verified live on 2 December 2026. Chromium passed 10 acceptance tests on the public URL. The separate dashboard test covered 78 route and viewport combinations and verified interactive controls and browser-local CSV import. The build used audited commit `082537c86190b1de3bffb7f14ba1846779ee0180`. [Storefront](https://falguniranjan-bit.github.io/pixelmerch-cia4/) · [Dashboard](https://falguniranjan-bit.github.io/pixelmerch-cia4/#/analytics) · [Deployment run](https://github.com/falguniranjan-bit/pixelmerch-cia4/actions/runs/46932827649)
 
 ## M. GA4
 
@@ -75,7 +75,7 @@ The website checks for a configured ID and consent before loading gtag. SPA navi
 1. **Original pseudo brand and logo** — Implemented and tested. Review branding in submission.
 2. **Educational disclaimer** — Implemented and tested. Include evidence in report.
 3. **Improved CIA 1 prototype** — Partially implemented. Original CIA 1 site comparison requires student evidence.
-4. **Public hosting** — Blocked by external configuration. Verify production URL and submission access.
+4. **Public hosting** — Implemented and tested. Use the verified Pages URL in the submission.
 5. **GA4 integration** — Partially implemented. Verify a real stream.
 6. **Website traffic collection** — Blocked by external configuration. Collect and import genuine activity.
 7. **Social media account** — Blocked by external configuration. Create or approve owned account.
@@ -101,7 +101,7 @@ A single product visual covers multiple colours. The source uses JSX; TypeScript
 
 ## P. Remaining work
 
-Before submission, verify the live URL and GA4 in the intended account, run approved campaigns, preserve measured evidence, then finish the report and pitch deck. Record a 3–4 minute concept video and clarify the brief for the approximately 10-minute second video before filming. If data collection is short, report the period and sample size and retain unavailable values. Avoid a causal business claim.
+Before submission, configure and verify GA4 in the intended account, run approved campaigns, preserve measured evidence, then finish the report and pitch deck. Record a 3–4 minute concept video and clarify the brief for the approximately 10-minute second video before filming. If data collection is short, report the period and sample size and retain unavailable values. Avoid a causal business claim.
 
 ## Q. Decisions made
 

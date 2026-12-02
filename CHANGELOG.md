@@ -1,5 +1,9 @@
 # Change history
 
+## 1.0.0 — public Pages release, 2 December 2026
+
+Deployed the audited revision after owner approval. Verified live storefront and dashboard behaviour in Chromium, including demo checkout on Pages and six viewport widths. Compared all 29 served public assets with the deployed commit, scanned served code and checked that private paths returned HTTP 404. [Deployment run](https://github.com/falguniranjan-bit/pixelmerch-cia4/actions/runs/46932827649)
+
 ## 1.0.0 — migration audit, 2 December 2026
 
 Preserved the original 75-file source snapshot in a local ZIP before editing. Initialized main locally. Extended ignore rules for private files and archives. Changed Pages from push-triggered to manual dispatch to allow a public source upload without publishing the website. Updated deployment instructions. Added Node type declarations and a scoped TypeScript configuration. Added deterministic dataset profiling and an isolated Playwright evidence journey. Captured 21 actual application screenshots, updated the verification record and added cloud, marketing, assignment and independent-review documents. Store and analytical formulas retain their existing behaviour.
