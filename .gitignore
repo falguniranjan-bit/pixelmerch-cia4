@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.env
+.env.local
+playwright-report/
+test-results/
+.qa/
+*.log
+*.zip
+.env.*
+!.env.example
+private-exports/
+*.pem
+*.key

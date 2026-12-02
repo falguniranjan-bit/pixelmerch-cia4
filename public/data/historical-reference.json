@@ -1,0 +1,159 @@
+{
+  "Historical GA4 Reference": {
+    "period": [
+      "2026-09-24",
+      "2026-10-21"
+    ],
+    "sessions": 131106,
+    "engaged": 57382,
+    "engagement": 43.77,
+    "revenue": 364401.86,
+    "keyRate": 24.88,
+    "keyEvents": 165411,
+    "funnel": [
+      [
+        "Session start",
+        90809
+      ],
+      [
+        "View product",
+        21670
+      ],
+      [
+        "Add to cart",
+        6704
+      ],
+      [
+        "Begin checkout",
+        3625
+      ],
+      [
+        "Purchase",
+        1902
+      ]
+    ],
+    "devices": [
+      [
+        "Mobile",
+        56419,
+        142
+      ],
+      [
+        "Desktop",
+        33994,
+        1756
+      ],
+      [
+        "Tablet",
+        646,
+        4
+      ]
+    ],
+    "channels": [
+      [
+        "Direct",
+        82432,
+        200147.51,
+        null
+      ],
+      [
+        "Organic Search",
+        33386,
+        112615.4,
+        null
+      ],
+      [
+        "Organic Social",
+        724,
+        10807.62,
+        76.52
+      ],
+      [
+        "Unassigned",
+        7064,
+        null,
+        11.66
+      ]
+    ],
+    "items": [
+      136225,
+      71827,
+      24463,
+      335592.57
+    ],
+    "examples": [
+      [
+        "Eco Tee Black",
+        1861,
+        488
+      ],
+      [
+        "Recycled Black Hoodie",
+        2566,
+        12
+      ]
+    ]
+  },
+  "Historical Synthetic Reference": {
+    "lines": 2881,
+    "posts": 2880,
+    "clicks": 720443,
+    "orders": 1726,
+    "sales": 101137.43,
+    "campaigns": [
+      [
+        "Merch Catalog",
+        355621,
+        47879.1,
+        1408
+      ],
+      [
+        "Fall Merch Drop",
+        257211,
+        36698.96,
+        1042
+      ],
+      [
+        "Dashboard Launch",
+        107611,
+        16559.37,
+        430
+      ]
+    ],
+    "platforms": [
+      [
+        "Instagram",
+        226716
+      ],
+      [
+        "Facebook",
+        151043
+      ],
+      [
+        "X",
+        147153
+      ]
+    ],
+    "categories": [
+      [
+        "Drinkware",
+        24506.63
+      ],
+      [
+        "Headwear",
+        23901.33
+      ],
+      [
+        "T-shirts",
+        23250.38
+      ]
+    ],
+    "peak": [
+      "2026-10-11",
+      49462,
+      7822.64
+    ],
+    "instagramPosts": 911,
+    "fallOrders": 621
+  }
+}
