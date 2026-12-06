@@ -64,7 +64,7 @@ export function download(name, rows) {
   a.click();
   setTimeout(() => URL.revokeObjectURL(href), 1000);
 }
-export function Table({ headers, rows, name = "Report", badge, format = {} }) {
+export function Table({ headers, rows, name = "Report", badge, format = {}, rowFormat = {} }) {
   const [sort, setSort] = useState(null);
   let data = [...rows];
   if (sort)
@@ -115,7 +115,7 @@ export function Table({ headers, rows, name = "Report", badge, format = {} }) {
               <tr key={j}>
                 {r.map((v, i) => (
                   <td key={i}>
-                    {format[i] ? format[i](v) : (v ?? "Unavailable")}
+                    {rowFormat[i] ? rowFormat[i](v, r) : format[i] ? format[i](v) : (v ?? "Unavailable")}
                   </td>
                 ))}
               </tr>

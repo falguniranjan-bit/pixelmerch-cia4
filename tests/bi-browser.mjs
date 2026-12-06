@@ -21,6 +21,11 @@ const pages = [
   "recommendations",
   "actual",
   "methodology",
+  "historical-actual",
+  "kpi-strategy",
+  "comparison",
+  "impact-simulator",
+  "instagram",
 ];
 const errors = [];
 try {
@@ -94,7 +99,7 @@ try {
   await page.screenshot({ path: "node_modules/.cache/bi-qa/overview.png" });
   assert.deepEqual(errors, []);
   console.log(
-    "Passed 78 dashboard route/width checks, filters/reset, pricing save, projection horizon, mapped import persistence and mobile navigation. No uncaught page errors.",
+    `Passed ${pages.length * 6} dashboard route/width checks, filters/reset, pricing save, projection horizon, mapped import persistence and mobile navigation. No uncaught page errors.`,
   );
 } finally {
   await browser.close();

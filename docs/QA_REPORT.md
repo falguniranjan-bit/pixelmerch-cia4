@@ -1,5 +1,15 @@
 # Verification report
 
+## Revised CIA 4 analytics verification · 6 December 2026
+
+- `npm test` passed 21 tests. The new tests cover equality with the supplied CIA 1/CIA 2 reference, chained scenario arithmetic, count/rate deltas, zero and unavailable baselines, and Instagram sanitization.
+- `npx tsc -p tsconfig.json` and `npm run build` passed.
+- `npm run test:e2e` passed 14 Chromium tests, including the existing storefront and Pages-subpath regressions, revised scenario calculations, dashboard navigation and the isolated Instagram import/export fixture.
+- `node tests/bi-browser.mjs` checked 108 combinations of dashboard route and viewport, as well as filters, pricing, projection horizon and local import persistence.
+- `node scripts/profile-data.mjs` verified field-level reproduction of the two detailed CSVs and validated the empty public Instagram aggregate file.
+
+Original raw GA4 and CIA 2 exports were unavailable. Reconciliation uses the supplied project reference and documented counts. The browser Instagram fixture is test data and remains outside the public dataset.
+
 ## Public GitHub Pages verification
 
 On 2 December 2026, the deployed revision `082537c86190b1de3bffb7f14ba1846779ee0180` passed 10 Chromium storefront and dashboard tests at the public Pages origin. A separate live BI run passed 78 route and viewport combinations, plus filters, pricing, projection horizon and browser-local CSV persistence. All 29 files under public/ matched the deployed Git blobs byte for byte. Seven probes for environment files, Git configuration, private exports, handover documents and the review archive returned HTTP 404. The committed-source and served-code scans found no matching credential patterns. The clean browser session made no GA4 requests. [Deployment run](https://github.com/falguniranjan-bit/pixelmerch-cia4/actions/runs/46932827649)

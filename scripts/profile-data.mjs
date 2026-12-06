@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import Papa from 'papaparse';
 import assert from 'node:assert/strict';
 import {generate,metrics,assumptions,project} from '../src/bi/model.js';
+import {validatePublicInstagram} from '../src/bi/instagram.js';
 const summaries=['# Audit of distributed data','', 'Counts exclude CSV headers. Missing counts refer to blank cells. Duplicate counts compare entire rows. Data classifications and column meanings are detailed in DATA_DICTIONARY.md.',''];
 const gen=generate();
 for (const folder of ['data','templates']) {
@@ -10,6 +11,11 @@ for (const folder of ['data','templates']) {
   summaries.push('## '+path,'');
   if(filename.endsWith('.json')){
     const db=JSON.parse(raw);
+    if(filename==='instagram-aggregate.json'){
+      const records=validatePublicInstagram(db);
+      summaries.push('Actual Instagram aggregate reports. Rows **'+records.length+'**. Validated fields: type, from, to, records, reach, interactions. Duplicate type/date windows are rejected. An empty file indicates no approved publication.','');
+      continue;
+    }
     summaries.push('Two nested supplied reference objects cover 24 September to 21 October 2026. They have different grains and cannot be counted as transaction rows.','');
     for(const [key,fields] of Object.entries(db)){
       summaries.push('**'+key+'**','');

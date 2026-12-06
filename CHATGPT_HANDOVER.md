@@ -1,5 +1,11 @@
 # PixelMerch CIA 4 independent review
 
+## Revised objective · 6 December 2026
+
+CIA 1 reported Google Merchandise Store observations anchor the new 28-day comparisons. The three synthetic scenarios represent hypothetical PixelMerch results. The base case projects 4.38% configured funnel completion against 2.09% historically. The 2.28 percentage-point gap uses unrounded rates. It is a modeled difference between stores and event definitions. Original GA4 and CIA 2 exports were unavailable for independent verification. Genuine Instagram reports can be imported privately and exported as sanitized totals for a reviewed publication. The public data file currently has no observations.
+
+Start with the new **Historical actual performance**, **Proposed KPI strategy**, **Actual vs projected**, **KPI impact simulator** and **Actual Instagram insights** sections. See [revised methodology](docs/REVISED_ANALYTICS_METHODOLOGY.md), [dataset register](docs/REVISED_DATASET_REGISTER.md) and [academic compliance matrix](docs/REVISED_ACADEMIC_COMPLIANCE.md). The pages and analysis below remain available.
+
 ## A. Executive project summary
 
 PixelMerch is a simulated direct-to-consumer store paired with Merch Intelligence 2.0. It gives a Christ University MBA Business Analytics student a way to demonstrate how an observed shopping problem leads to a design change, a measurable event and a commercial decision. Professor-facing evidence is indexed below. Submission is due 8 December 2026.

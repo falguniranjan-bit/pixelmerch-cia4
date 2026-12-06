@@ -47,6 +47,8 @@ import Studies from "./Studies.jsx";
 import { Future, Pricing, bundleRows } from "./Scenarios.jsx";
 import Market from "./Market.jsx";
 import { Monitor, importedStages } from "./Monitor.jsx";
+import { ExecutiveImpact, HistoricalActual, Impact, Instagram, Strategy, usePublishedInstagram } from "./Impact.jsx";
+import { scenarios as impactDefaults } from "./impact.js";
 import "./dashboard.css";
 const pages = [
   [
@@ -55,6 +57,11 @@ const pages = [
     LayoutDashboard,
     "Acquisition, shopping behaviour and the status of your evidence.",
   ],
+  ["historical-actual", "Historical actual performance", Database, "Google Merchandise Store GA4 figures supplied in CIA 1."],
+  ["kpi-strategy", "Proposed KPI strategy", Gauge, "Historical problems, implemented features and proposed outcomes."],
+  ["comparison", "Actual vs projected", ChartNoAxesCombined, "Compare CIA 1 observations with a hypothetical PixelMerch scenario."],
+  ["impact-simulator", "KPI impact simulator", Calculator, "Edit a 28-day scenario and recalculate the funnel and unit economics."],
+  ["instagram", "Actual Instagram insights", MessagesSquare, "Review genuine, sanitized account, post and reel aggregates."],
   [
     "funnel",
     "Customer funnel",
@@ -212,9 +219,9 @@ function Overview({ db }) {
       <Panel title="Implementation progress">
         <p>
           The catalogue, shopping flow, consent controls, UTM generator and
-          analytical models are implemented. Public deployment, campaign
-          execution and GA4 collection require the project owner. Use actual
-          imports to evaluate the proposed changes.
+          analytical models are implemented. Campaign execution and GA4
+          collection require the project owner. The historical-versus-projected
+          comparison uses the supplied CIA 1 baseline independently of imports.
         </p>
       </Panel>
     </>
@@ -478,7 +485,10 @@ function getSlug() {
 export default function Dashboard() {
   const [slug, setSlug] = useState(getSlug),
     [open, setOpen] = useState(false),
-    [db, setDb] = useState(() => readLocal("imports", {}));
+    [db, setDb] = useState(() => readLocal("imports", {})),
+    [scenario, setScenario] = useState("Base case"),
+    [assumptions, setAssumptions] = useState(impactDefaults);
+  const published = usePublishedInstagram();
   useEffect(() => {
     const fn = () => {
       setSlug(getSlug());
@@ -537,7 +547,15 @@ export default function Dashboard() {
         </header>
         <div className="bi-content" key={id}>
           {id === "overview" ? (
-            <Overview db={db} />
+            <><ExecutiveImpact published={published}/><Overview db={db} /></>
+          ) : id === "historical-actual" ? (
+            <HistoricalActual />
+          ) : id === "kpi-strategy" ? (
+            <Strategy />
+          ) : id === "comparison" || id === "impact-simulator" ? (
+            <Impact simulator={id === "impact-simulator"} {...{scenario,setScenario,assumptions,setAssumptions}} />
+          ) : id === "instagram" ? (
+            <Instagram db={db} published={published} />
           ) : id === "funnel" ? (
             <Funnel db={db} />
           ) : ["sales", "social", "campaigns"].includes(id) ? (

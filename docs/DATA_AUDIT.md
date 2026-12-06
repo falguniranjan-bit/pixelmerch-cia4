@@ -36,6 +36,10 @@ Two nested supplied reference objects cover 24 September to 21 October 2026. The
 
 Null values preserve unavailable channel revenue or engagement. The reported device and overall starting populations differ by 250.
 
+## public/data/instagram-aggregate.json
+
+Actual Instagram aggregate reports. Rows **0**. Validated fields: type, from, to, records, reach, interactions. Duplicate type/date windows are rejected. An empty file indicates no approved publication.
+
 ## public/data/reconstructed-sales.csv
 
 Rows **2881**. Blank cells **0**. Duplicate rows **0**.

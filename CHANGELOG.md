@@ -1,5 +1,9 @@
 # Change history
 
+## 1.0.0 — revised CIA 4 analytics, 6 December 2026
+
+Added a historical actual baseline, proposed KPI strategy, actual-versus-projected comparison, editable KPI impact scenarios, and sanitized Instagram publication workflow. The executive overview explains the scenario gap and evidence limits. Preserved the existing storefront, consent adapter, reporting views and CIA 2 data.
+
 ## 1.0.0 — public Pages release, 2 December 2026
 
 Deployed the audited revision after owner approval. Verified live storefront and dashboard behaviour in Chromium, including demo checkout on Pages and six viewport widths. Compared all 29 served public assets with the deployed commit, scanned served code and checked that private paths returned HTTP 404. [Deployment run](https://github.com/falguniranjan-bit/pixelmerch-cia4/actions/runs/46932827649)

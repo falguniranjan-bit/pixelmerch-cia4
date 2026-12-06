@@ -30,6 +30,8 @@ Product prices, variant choices and bundle contents live in `src/catalog.js`. Ca
 
 ## Configuration and handover
 
+- For the revised CIA 4 research design, see the [historical-to-projected methodology](docs/REVISED_ANALYTICS_METHODOLOGY.md), [dataset register](docs/REVISED_DATASET_REGISTER.md), and [academic compliance matrix](docs/REVISED_ACADEMIC_COMPLIANCE.md).
+
 - Start with the [independent review handover](CHATGPT_HANDOVER.md), [release status](PROJECT_STATUS.md), and [Codex Cloud setup](docs/CLOUD_SETUP.md).
 
 An empty GA4 ID and Instagram URL support local demonstration. Configure real values when the account owner is ready. A checkout uses a demonstration delivery profile. Each browser stores its own cart, wishlist, demo orders, preferences and imported aggregate reports.
