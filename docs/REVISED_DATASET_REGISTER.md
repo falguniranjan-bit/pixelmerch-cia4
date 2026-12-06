@@ -11,3 +11,9 @@
 | Browser local report imports | Optional actual PixelMerch or Instagram evidence | Owner-selected reporting periods | Private to browser. Import files and test fixtures are excluded from publication. |
 
 See DATA_DICTIONARY.md for column definitions and DATA_AUDIT.md for shipped file profiles. Preserve unavailable values and report CIA 1 device-count discrepancy of 250.
+
+## Evidence still needed
+
+- **CIA 1 original GA4 exports** for 24 September–21 October 2026. Request the configured funnel exploration and its device breakdown, acquisition by channel with sessions and engagement, revenue reports at their original scopes, and product/item exports. Include filters, time zone, audience and funnel definitions. These would allow independent reproduction of the reported results and investigation of the device discrepancy.
+- **CIA 2 original synthetic inputs.** Request the sales/order-line CSV and social or campaign/post CSV used for the assignment, plus the data dictionary and aggregation rules. These would allow independent reconciliation of the supplied totals without substituting the newer seed-426 reconstruction.
+- **Optional CIA 4 observations.** Once available, request genuine GA4 exports for the PixelMerch property and authorized Instagram account, post or reel insights with reporting dates. These are separate from historical validation and the scenario comparison. Publish only owner-approved sanitized Instagram aggregates.

@@ -1,5 +1,14 @@
 # Verification report
 
+## Revised public GitHub Pages verification · 6 December 2026
+
+The [GitHub Pages run](https://github.com/falguniranjan-bit/pixelmerch-cia4/actions/runs/47660216567) published commit `900cb71c66643dcbee661452f9fe1b6f04c6b110`. The workflow passed locked dependency installation, unit tests and the production build.
+
+- The final run passed 14 Chromium acceptance tests against the public project path. These covered the storefront checkout, images and navigation, educational notice, persisted analytics decline, executive summary, historical comparison, KPI linkage, scenario carry-over and sanitized Instagram export. The initial targeted test matched both a KPI label and its explanatory text. Narrowing the selector fixed the test without an application change.
+- The live chart and calculator check at 1440 and 390 CSS pixels validated the 2.09% historical and 4.38% base-case values and the 2.28 percentage-point gap. A separate edited scenario produced 100 expected completions, USD 4,000 projected sales and USD 2,400 gross profit on both widths.
+- The independent dashboard sweep passed 108 route and viewport combinations, selected controls and browser-local import persistence. The Instagram export check used an isolated fixture. The published aggregate file was empty.
+- All 30 served public assets matched the deployment's Git blobs byte for byte. Seven private-file path probes returned HTTP 404 and four served code/style assets passed the credential-pattern scan. The clean browser session made no GA4 requests. Receipt in a real GA4 property was outside this verification.
+
 ## Revised CIA 4 analytics verification · 6 December 2026
 
 - `npm test` passed 21 tests. The new tests cover equality with the supplied CIA 1/CIA 2 reference, chained scenario arithmetic, count/rate deltas, zero and unavailable baselines, and Instagram sanitization.

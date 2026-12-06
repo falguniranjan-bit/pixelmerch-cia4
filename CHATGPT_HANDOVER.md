@@ -6,6 +6,8 @@ CIA 1 reported Google Merchandise Store observations anchor the new 28-day compa
 
 Start with the new **Historical actual performance**, **Proposed KPI strategy**, **Actual vs projected**, **KPI impact simulator** and **Actual Instagram insights** sections. See [revised methodology](docs/REVISED_ANALYTICS_METHODOLOGY.md), [dataset register](docs/REVISED_DATASET_REGISTER.md) and [academic compliance matrix](docs/REVISED_ACADEMIC_COMPLIANCE.md). The pages and analysis below remain available.
 
+Final submission work includes the faculty-format report, pitch deck, reviewed prompt sheet and AI-use disclosure, the 3–4 minute concept video, and the approximately 10-minute video after confirming its brief. Add CIA 1 prototype evidence if required. Actual campaign and traffic evidence depends on executing the approved social plan and configuring measurement. Request the original CIA 1 GA4 funnel, device, acquisition, revenue and item exports and the original CIA 2 synthetic sales and social inputs to independently verify the supplied summaries.
+
 ## A. Executive project summary
 
 PixelMerch is a simulated direct-to-consumer store paired with Merch Intelligence 2.0. It gives a Christ University MBA Business Analytics student a way to demonstrate how an observed shopping problem leads to a design change, a measurable event and a commercial decision. Professor-facing evidence is indexed below. Submission is due 8 December 2026.
@@ -70,7 +72,7 @@ Public repository [falguniranjan-bit/pixelmerch-cia4](https://github.com/falguni
 
 ## L. Website hosting
 
-Verified live on 2 December 2026. Chromium passed 10 acceptance tests on the public URL. The separate dashboard test covered 78 route and viewport combinations and verified interactive controls and browser-local CSV import. The build used audited commit `082537c86190b1de3bffb7f14ba1846779ee0180`. [Storefront](https://falguniranjan-bit.github.io/pixelmerch-cia4/) · [Dashboard](https://falguniranjan-bit.github.io/pixelmerch-cia4/#/analytics) · [Deployment run](https://github.com/falguniranjan-bit/pixelmerch-cia4/actions/runs/46932827649)
+The revised dashboard is live as of 6 December 2026. GitHub Pages published commit `900cb71c66643dcbee661452f9fe1b6f04c6b110`. The Pages run and QA report identify the deployed code. The archive manifest also identifies the documentation revision packaged for review. [Storefront](https://falguniranjan-bit.github.io/pixelmerch-cia4/) · [Dashboard](https://falguniranjan-bit.github.io/pixelmerch-cia4/#/analytics) · [Deployment run](https://github.com/falguniranjan-bit/pixelmerch-cia4/actions/runs/47660216567)
 
 ## M. GA4
 
