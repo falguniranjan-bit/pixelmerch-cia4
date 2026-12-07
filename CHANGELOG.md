@@ -17,3 +17,7 @@ Preserved the original 75-file source snapshot in a local ZIP before editing. In
 ## Initial 1.0.0 implementation
 
 Built eight merchandise concepts, three kits, simulated checkout, consent-aware GA4 hooks and 13 BI sections. Supplied historical reference values are preserved alongside reproducible, separately labelled datasets. Earlier QA scope is retained in docs/QA_REPORT.md.
+
+## 7 December 2026
+
+Retired the cross-dataset impact features. Added independent actual GA4 and Instagram reports, sanitized snapshots and Instagram manual entry. Activated the consented storefront tag and retained standalone future planning.
