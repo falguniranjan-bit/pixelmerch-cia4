@@ -1,5 +1,7 @@
 # Revised dataset register
 
+Archived register for the 6 December iteration. The current GA4 and Instagram snapshot paths and publication steps are in [the actual analytics guide](ACTUAL_ANALYTICS_SUBMISSION.md).
+
 | Artifact | Evidence class | Grain and coverage | Validation and release |
 |---|---|---|---|
 | public/data/historical-reference.json → Historical GA4 Reference | Historical actual, as supplied | Original CIA 1 summary, stage, device, channel and product values for 24 Sep–21 Oct 2026 | Cross-checked supplied reference and known values. Independent raw export unavailable. |

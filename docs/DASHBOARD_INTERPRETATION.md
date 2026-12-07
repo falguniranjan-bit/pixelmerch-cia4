@@ -1,6 +1,6 @@
 # Merch Intelligence 2.0 interpretation guide
 
-The 13 sections use the hash prefix `#/analytics/`. Source labels accompany the results. Read the scope and date range before making comparisons. Tables offer sorting and CSV export where displayed.
+Dashboard sections use the hash prefix `#/analytics/`. The executive overview lists actual PixelMerch GA4, actual Instagram Insights and synthetic educational sales independently. The [current actual analytics guide](ACTUAL_ANALYTICS_SUBMISSION.md) documents imports, report dates and publication. Tables offer sorting and CSV export where displayed.
 
 | Section / business question | Source and calculation | Visual and controls | Interpretation and boundary |
 |---|---|---|---|

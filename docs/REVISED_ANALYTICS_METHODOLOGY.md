@@ -1,5 +1,7 @@
 # CIA 4 revised analytics methodology
 
+Archived academic evidence from the 6 December iteration. Use the [current actual analytics methodology](ACTUAL_ANALYTICS_SUBMISSION.md) for the final submission.
+
 ## Research question and evidence
 
 What could happen if the interventions implemented in PixelMerch changed selected funnel and acquisition rates? The historical baseline is the Google Merchandise Store GA4 evidence reported in CIA 1 for 24 September–21 October 2026. The original supplied values remain in historical-reference.json, with their reporting scopes. Automated tests reconcile the model against that file and known stage counts. The independent original GA4 report and raw CIA 2 exports were unavailable in the project, so verification against those exports remains pending. CIA 2 was itself a synthetic sales/social study. Its supplied aggregates and the seeded detail reconstructions remain separate from CIA 1 and from the new model.
