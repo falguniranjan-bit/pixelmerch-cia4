@@ -11,7 +11,7 @@ import {
 } from "lucide-react";
 import { Provider, useStore, go, variantText } from "./store";
 import { products, product, item, bundles, disclaimer } from "./catalog";
-import { event, eventItem, consent, configured, setConsent } from "./tracking";
+import { event, eventItem, consent, configured, setConsent, syncTrackingRoute } from "./tracking";
 import {
   Home,
   Shop,
@@ -239,6 +239,7 @@ function App() {
     params = new URLSearchParams(search);
   useEffect(() => {
     const change = () => {
+      syncTrackingRoute();
       H(location.hash);
       C(consent());
       setDrawer(false);
@@ -248,6 +249,7 @@ function App() {
     return () => window.removeEventListener("hashchange", change);
   }, []);
   useEffect(() => {
+    syncTrackingRoute();
     const title =
       page === "product"
         ? product(id)?.name
@@ -279,7 +281,7 @@ function App() {
           eventItem(item(l.id), variantText(l), l.quantity),
         ),
       });
-  }, [hash]);
+  }, [page, id]);
   if (page === "analytics")
     return (
       <Suspense

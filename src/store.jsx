@@ -119,10 +119,9 @@ export function Provider({ children }) {
     update(next);
     const o = next.orders[0];
     event("demo_order_complete", {
-      transaction_id: id,
       currency: "USD",
-      value: o.total / 100,
-      shipping: o.shipping / 100,
+      demo_order_value: o.total / 100,
+      demo_shipping: o.shipping / 100,
       coupon: o.coupon,
       items: o.lines.map((l) =>
         eventItem(item(l.id), variantText(l), l.quantity),

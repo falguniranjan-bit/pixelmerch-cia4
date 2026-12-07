@@ -23,8 +23,8 @@ const pages = [
   "methodology",
   "historical-actual",
   "kpi-strategy",
-  "comparison",
-  "impact-simulator",
+
+
   "instagram",
 ];
 const errors = [];

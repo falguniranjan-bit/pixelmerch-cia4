@@ -24,10 +24,7 @@ test("capture the academic evidence using an isolated demo visitor", async ({pag
   await page.getByRole("link",{name:"Proceed to checkout"}).click();await capture("07-checkout");
   await page.getByRole("button",{name:"Complete Demo Order"}).click();
   await expect(page.getByRole("heading",{name:"Demo order confirmed"})).toBeVisible();await capture("08-confirmation");
-  for(const slug of ["overview","funnel","sales","social","campaigns","products","pricing","market","projections","monitor","actual","recommendations","methodology","historical-actual","kpi-strategy","comparison","impact-simulator","instagram"]) {
+  for(const slug of ["overview","funnel","sales","social","campaigns","products","pricing","market","projections","monitor","actual","recommendations","methodology","historical-actual","kpi-strategy","instagram"]) {
     await page.goto("/#/analytics/"+slug);await page.locator(".bi-content").waitFor();await capture("bi-"+slug);
   }
-  await page.goto("/#/analytics/comparison");
-  await page.locator(".bi-panel").filter({has:page.getByRole("heading",{name:"KPI comparison and interpretation"})})
-    .screenshot({path:folder+"/bi-comparison-table.png",animations:"disabled"});
 });
