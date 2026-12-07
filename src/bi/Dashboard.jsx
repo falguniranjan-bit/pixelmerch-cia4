@@ -57,9 +57,10 @@ const pages = [
     LayoutDashboard,
     "Acquisition, shopping behaviour and the status of your evidence.",
   ],
+  ["actual", "Actual Web Analytics", Database, "View published PixelMerch GA4 reports or import an aggregate CSV."],
+  ["instagram", "Actual Instagram Insights", MessagesSquare, "Review genuine, sanitized account, post and reel aggregates."],
   ["historical-actual", "Historical actual performance", Database, "Google Merchandise Store GA4 figures supplied in CIA 1."],
   ["kpi-strategy", "Proposed KPI strategy", Gauge, "Historical problems, implemented features and proposed outcomes."],
-  ["instagram", "Actual Instagram Insights", MessagesSquare, "Review genuine, sanitized account, post and reel aggregates."],
   [
     "funnel",
     "Customer funnel",
@@ -119,12 +120,6 @@ const pages = [
     "Business recommendations",
     Lightbulb,
     "Review actions triggered by transparent metric thresholds.",
-  ],
-  [
-    "actual",
-    "Actual Web Analytics",
-    Database,
-    "View published PixelMerch GA4 reports or import an aggregate CSV.",
   ],
   [
     "methodology",

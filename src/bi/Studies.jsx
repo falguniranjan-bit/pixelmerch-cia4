@@ -202,6 +202,7 @@ export default function Studies({ page }) {
             badge={source.sim}
             entries={[
               ["Delivered sales", usd(value)],
+              ["Total synthetic orders", num(new Set(sales.map(row => row.orderId)).size)],
               ["Delivered orders", num(orders)],
               ["Average order value", usd(aov)],
               ["Discount on delivered lines", usd(sum(delivered, "discount"))],

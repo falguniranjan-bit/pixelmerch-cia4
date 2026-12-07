@@ -1,13 +1,10 @@
 # PixelMerch CIA 4 independent review
 
-## Revised objective · 6 December 2026
+## Current submission · 7 December 2026
 
-CIA 1 reported Google Merchandise Store observations anchor the new 28-day comparisons. The three synthetic scenarios represent hypothetical PixelMerch results. The base case projects 4.38% configured funnel completion against 2.09% historically. The 2.28 percentage-point gap uses unrounded rates. It is a modeled difference between stores and event definitions. Original GA4 and CIA 2 exports were unavailable for independent verification. Genuine Instagram reports can be imported privately and exported as sanitized totals for a reviewed publication. The public data file currently has no observations.
+The professor-facing dashboard presents actual PixelMerch GA4, actual Instagram Insights and synthetic educational sales independently. Historical CIA 1 and CIA 2 figures provide academic background. The comparison and its simulator were retired. Standalone future planning remains available.
 
-Start with the new **Historical actual performance**, **Proposed KPI strategy**, **Actual vs projected**, **KPI impact simulator** and **Actual Instagram insights** sections. See [revised methodology](docs/REVISED_ANALYTICS_METHODOLOGY.md), [dataset register](docs/REVISED_DATASET_REGISTER.md) and [academic compliance matrix](docs/REVISED_ACADEMIC_COMPLIANCE.md). The pages and analysis below remain available.
-
-Final submission work includes the faculty-format report, pitch deck, reviewed prompt sheet and AI-use disclosure, the 3–4 minute concept video, and the approximately 10-minute video after confirming its brief. Add CIA 1 prototype evidence if required. Actual campaign and traffic evidence depends on executing the approved social plan and configuring measurement. Request the original CIA 1 GA4 funnel, device, acquisition, revenue and item exports and the original CIA 2 synthetic sales and social inputs to independently verify the supplied summaries.
-
+GA4 measurement ID is configured. Both published aggregate snapshots are empty until the owner supplies genuine reports. See [analytics setup, exact exports and publication instructions](docs/ACTUAL_ANALYTICS_SUBMISSION.md). [Deployment run](https://github.com/falguniranjan-bit/pixelmerch-cia4/actions/runs/47877022557)
 ## A. Executive project summary
 
 PixelMerch is a simulated direct-to-consumer store paired with Merch Intelligence 2.0. It gives a Christ University MBA Business Analytics student a way to demonstrate how an observed shopping problem leads to a design change, a measurable event and a commercial decision. Professor-facing evidence is indexed below. Submission is due 8 December 2026.
@@ -72,7 +69,6 @@ Public repository [falguniranjan-bit/pixelmerch-cia4](https://github.com/falguni
 
 ## L. Website hosting
 
-The revised dashboard is live as of 6 December 2026. GitHub Pages published commit `900cb71c66643dcbee661452f9fe1b6f04c6b110`. The Pages run and QA report identify the deployed code. The archive manifest also identifies the documentation revision packaged for review. [Storefront](https://falguniranjan-bit.github.io/pixelmerch-cia4/) · [Dashboard](https://falguniranjan-bit.github.io/pixelmerch-cia4/#/analytics) · [Deployment run](https://github.com/falguniranjan-bit/pixelmerch-cia4/actions/runs/47660216567)
 
 ## M. GA4
 
