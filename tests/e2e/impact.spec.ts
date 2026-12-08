@@ -16,25 +16,34 @@ test("public GA4 snapshot distinguishes processed and Realtime metrics", async (
   await expect(page.getByText("Actual · GA4 processed",{exact:true})).toBeVisible();
 });
 
-test("actual reports await genuine data and valid aggregate CSV previews locally", async ({page})=>{
+test("published analytics and local GA4 CSV render separately", async ({page})=>{
   await page.goto("/#/analytics/actual");
-  await expect(page.getByRole("heading",{name:"Awaiting genuine PixelMerch GA4 data"})).toBeVisible();
-  await page.getByLabel("Reporting start").fill("2026-12-07");
-  await page.getByLabel("Reporting end").fill("2026-12-07");
-  await page.getByLabel("Choose aggregate CSV").setInputFiles({name:"test.csv",mimeType:"text/csv",buffer:Buffer.from("Total users,Sessions,Engaged sessions\n9,10,7")});
+  await expect(page.getByRole("heading",{name:"Website performance"})).toBeVisible();
+  await expect(page.getByText("Other events (names unavailable)",{exact:true})).toBeVisible();
+  await expect(page.getByLabel("Choose aggregate CSV")).toHaveCount(0);
+  await page.goto("/#/analytics/methodology");
+  const imports = page.getByRole("heading",{name:"GA4 data imports"}).locator("..").locator("..");
+  await imports.getByLabel("Reporting start").fill("2026-12-07");
+  await imports.getByLabel("Reporting end").fill("2026-12-07");
+  await imports.getByLabel("Choose aggregate CSV").setInputFiles({name:"test.csv",mimeType:"text/csv",buffer:Buffer.from("Total users,Sessions,Engaged sessions\n9,10,7")});
+  await page.goto("/#/analytics/actual");
   await expect(page.getByText("70%",{exact:true})).toBeVisible();
-  await expect(page.getByRole("heading",{name:"Awaiting genuine PixelMerch GA4 data"})).toHaveCount(0);
   await page.reload();
   await expect(page.getByText("70%",{exact:true})).toBeVisible();
 });
 
-test("Instagram Insights supports manual aggregate entry",async({page})=>{
+test("Instagram charts and source capture coexist with local imports",async({page})=>{
   await page.goto("/#/analytics/instagram");
-  await expect(page.getByText("Awaiting genuine Instagram Insights",{exact:true})).toBeVisible();
-  await page.getByLabel("Reporting start").fill("2026-12-07");
-  await page.getByLabel("Reporting end").fill("2026-12-07");
-  await page.getByLabel("Date",{exact:true}).fill("2026-12-07");
-  await page.getByLabel("Followers",{exact:true}).fill("12");
-  await page.getByRole("button",{name:"Save insight row"}).click();
-  await expect(page.getByText("Saved 1 validated aggregate rows in this browser.")).toBeVisible();
+  await expect(page.getByText("58.82%",{exact:true})).toBeVisible();
+  await expect(page.getByText("3.90%",{exact:true})).toBeVisible();
+  await expect(page.getByRole("heading",{name:"Campaign views"})).toBeVisible();
+  await expect(page.getByRole("img",{name:/promotional creative/})).toHaveCount(7);
+  await page.goto("/#/analytics/methodology");
+  const imports = page.getByRole("heading",{name:"Instagram data imports"}).locator("..").locator("..");
+  await imports.getByLabel("Reporting start").fill("2026-12-07");
+  await imports.getByLabel("Reporting end").fill("2026-12-07");
+  await imports.getByLabel("Date",{exact:true}).fill("2026-12-07");
+  await imports.getByLabel("Followers",{exact:true}).fill("12");
+  await imports.getByRole("button",{name:"Save insight row"}).click();
+  await expect(imports.getByText("Saved 1 validated aggregate rows in this browser.")).toBeVisible();
 });

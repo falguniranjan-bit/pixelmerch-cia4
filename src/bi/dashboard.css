@@ -540,3 +540,14 @@
 }
 .design-rationale dt { font-weight: 700; }
 .design-rationale dd { margin: 5px 0 0; }
+
+.insight-share { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+.insight-share ul { margin: 0; padding: 0; list-style: none; }
+.insight-share li::before { content: ""; display: inline-block; width: .65em; height: .65em; margin-right: .4em; background: #204c65; border-radius: 99px; }
+.insight-share li + li::before { background: #bf5636; }
+.insight-donut { width: 86px; aspect-ratio: 1; border-radius: 50%; background: conic-gradient(#204c65 0 var(--share),#bf5636 var(--share) 100%); display: grid; place-items: center; }
+.insight-donut::after { content: ""; width: 57%; aspect-ratio: 1; background: white; border-radius: 50%; }
+.insight-gallery { display: grid; grid-template-columns: repeat(auto-fit,minmax(112px,1fr)); gap: 12px; }
+.insight-gallery figure { margin: 0; min-width: 0; }
+.insight-gallery img { display: block; width: 100%; aspect-ratio: 4/5; object-fit: contain; background: #18212a; border-radius: 8px; }
+.insight-gallery figcaption { padding-top: 5px; font-size: .8rem; }

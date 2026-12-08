@@ -58,8 +58,8 @@ const pages = [
     LayoutDashboard,
     "Acquisition, shopping behaviour and the status of your evidence.",
   ],
-  ["actual", "Actual Web Analytics", Database, "View published PixelMerch GA4 reports or import an aggregate CSV."],
-  ["instagram", "Actual Instagram Insights", MessagesSquare, "Review genuine, sanitized account, post and reel aggregates."],
+  ["actual", "Actual Web Analytics", Database, "Consented website activity, acquisition and recorded events."],
+  ["instagram", "Actual Instagram Insights", MessagesSquare, "Account performance, content rankings and campaign discovery."],
   ["historical-actual", "Historical actual performance", Database, "Google Merchandise Store GA4 figures supplied in CIA 1."],
   ["design-rationale", "KPI Design Rationale", Layers3, "Storefront evidence, design decisions and KPI measurement."],
   ["kpi-strategy", "Proposed KPI strategy", Gauge, "Historical problems, implemented features and proposed outcomes."],
@@ -472,9 +472,19 @@ export default function Dashboard() {
           ) : id === "monitor" || id === "recommendations" ? (
             <Monitor db={db} rulesOnly={id === "recommendations"} />
           ) : id === "actual" ? (
-            <><Measured state={web} /><details><summary>Legacy browser-local CSV imports</summary><Actual db={db} setDb={setDb} /></details></>
+            <Measured state={web} />
           ) : (
-            <Methodology />
+            <>
+              <Methodology />
+              <Panel title="Published analytics definitions">
+                <p>Instagram Insights screenshots were captured 8 December 2026. The reporting period is unavailable. The account snapshot and individual content snapshots cover separate scopes. Reported interaction totals are retained even when visible component counts do not sum to the total.</p>
+                <p>Interactions per viewer divides interactions by viewers. Account engagement divides engaged accounts by viewers. Link taps per profile visit divides taps by visits. Views per viewer divides views by viewers. These are descriptive ratios. Follower and format shares come from Instagram.</p>
+                <p>The GA4 dated baseline uses the owner’s screenshot transcription for 10 November–7 December 2026. The tiny sample and unknown visitor mix limit interpretation. The separate tagged redesign test is excluded from this baseline. Average engagement uses seconds per active user. Event counts cannot establish ordered funnel progression.</p>
+              </Panel>
+              <Measured state={web} management />
+              <Measured state={instagram} social management />
+              <details><summary>Legacy browser-local CSV imports</summary><Actual db={db} setDb={setDb} /></details>
+            </>
           )}
         </div>
         <footer className="bi-legend" aria-label="Data source legend">

@@ -3,6 +3,8 @@ import Papa from "papaparse";
 import {reportFields,socialReports,mapRow,validateReport,validateSnapshot,validateAutomaticGA4,funnelKPIs,percentage,interactions} from "./measured.js";
 import {Panel,Table,Cards,Bars,Plot,num,pct,readLocal,writeLocal} from "./ui.jsx";
 
+import {InstagramCapture, WebCapture, instagramCards, webCaptureCards, captureLabel} from "./CapturedInsights.jsx";
+
 export const webTitle="Actual Web Analytics · PixelMerch GA4";
 export const socialTitle="Actual Social Media Analytics · Instagram Insights";
 const labels={audience:"Audience overview",acquisition:"Traffic acquisition",sources:"Traffic sources",campaigns:"Campaign acquisition",device:"Device categories",funnel:"Ordered user funnel",trend:"Daily web trends",events:"Storefront event activity",products:"Product views",account:"Account activity",post:"Post performance",reel:"Reel performance"};
@@ -13,6 +15,7 @@ const readable=k=>k.replaceAll("_"," ").replace(/^./,x=>x.toUpperCase());
 export function useMeasured(social=false) {
   const name=fileName(social);
   const [published,P]=useState(null),[local,L]=useState(()=>readLocal(name,{}));
+  const [capture,setCapture]=useState(null);
   const [automatic,A]=useState(null),[error,E]=useState(""),[autoError,AE]=useState("");
   useEffect(()=>{
     const abort=new AbortController();
@@ -20,6 +23,8 @@ export function useMeasured(social=false) {
       .then(r=>{if(!r.ok)throw Error("Published snapshot is unavailable.");return r.json()})
       .then(r=>P(validateSnapshot(r,social)))
       .catch(e=>{if(e.name!=="AbortError")E(e.message)});
+    fetch(import.meta.env.BASE_URL+"data/"+(social?"instagram-capture.json":"ga4-capture.json"),{signal:abort.signal})
+      .then(r=>r.ok?r.json():null).then(setCapture).catch(e=>{if(e.name!=="AbortError")E("Evidence snapshot is unavailable.");});
     if(!social)fetch(import.meta.env.BASE_URL+"data/ga4-auto.json",{signal:abort.signal,cache:"no-cache"})
       .then(r=>{if(!r.ok)throw Error("Automatic GA4 snapshot is unavailable.");return r.json();})
       .then(r=>A(validateAutomaticGA4(r))).catch(e=>{if(e.name!=="AbortError")AE(e.message)});
@@ -27,7 +32,7 @@ export function useMeasured(social=false) {
   },[name,social]);
   function save(next){writeLocal(name,next);L(next)}
   const publicReports={...published,...automatic?.reports};
-  return {published:publicReports,automatic,manualPublished:published||{},local,reports:{...publicReports,...local},save,error,autoError};
+  return {published:publicReports,capture,automatic,manualPublished:published||{},local,reports:{...publicReports,...local},save,error,autoError};
 }
 const period=r=>r.from+" to "+r.to;
 function SyncStatus({data}) {
@@ -54,12 +59,16 @@ function summary(social,reports) {
 }
 export function ActualSummary({social=false,state}) {
   const [report,cards]=summary(social,state.published);
-  return <><Panel title={social?socialTitle:webTitle} badge="Actual · Published reports">
-    <p>{report?period(report)+" · Updated "+report.updatedAt:"Awaiting genuine published "+(social?"Instagram Insights":"PixelMerch GA4 aggregates")+". Reporting period pending."}</p>
-    {!social&&state.automatic&&<SyncStatus data={state.automatic}/>}
-    {cards.length>0&&<Cards badge="Actual" entries={cards}/>}
-    <a className="bi-link" href={social?"#/analytics/instagram":"#/analytics/actual"}>Open analytics and imports</a>
-    <p>{social?"Review reach and interactions by published content format before selecting the next promotion.":"Use the measured acquisition and ordered funnel reports to identify where visitors need clearer navigation or checkout guidance."}</p>
+  const capture=state.capture;
+  const captured=social ? capture?.account : capture && (!report || report.to < capture.toDate);
+  const entries=captured ? (social ? instagramCards(capture.account) : webCaptureCards(capture)) : cards;
+  if (!entries.length) return !social&&<Realtime data={state.automatic} compact/>;
+  const label=captured ? captureLabel(capture,social) : period(report);
+  return <><Panel title={social?socialTitle:webTitle} badge="Actual">
+    <p>{label}</p>
+    {!social&&!captured&&state.automatic&&<SyncStatus data={state.automatic}/>}
+    <Cards entries={entries.filter(([,value])=>value!=="Unavailable")}/>
+    <a className="bi-link" href={social?"#/analytics/instagram":"#/analytics/actual"}>View {social?"campaign performance":"website analytics"}</a>
   </Panel>{!social&&<Realtime data={state.automatic} compact/>}</>;
 }
 
@@ -104,10 +113,10 @@ function Report({type,report,local,automatic}) {
   </Panel>;
 }
 
-export function Measured({social=false,state}) {
+export function Measured({social=false,state,management=false}) {
   const types=Object.keys(reportFields).filter(k=>socialReports.includes(k)===social);
   const [type,T]=useState(types[0]),[from,F]=useState(""),[to,U]=useState(""),[entry,S]=useState({}),[msg,M]=useState("");
-  const {reports,local,manualPublished,automatic,save,error,autoError}=state;
+  const {reports,local,manualPublished,automatic,capture,save,error,autoError}=state;
   function store(rows,append=false) {
     const existing=local[type];
     if(append && existing && (existing.from!==from||existing.to!==to))throw Error("Use the saved reporting window when appending manual entries.");
@@ -136,18 +145,24 @@ export function Measured({social=false,state}) {
       M("Snapshot downloaded. Review dates, captions and dimensions for private information before approving publication.");
     }catch(err){M(err.message)}
   }
+  if (!management) {
+    const showWebCapture=!social&&capture&&(!reports.audience||reports.audience.to<capture.toDate);
+    return <>
+      {social&&<InstagramCapture data={capture}/>}
+      {showWebCapture&&<WebCapture data={capture}/>}
+      {!social&&<Realtime data={automatic}/>}
+      {automatic&&<Panel title="GA4 processed reporting period" badge="Actual · GA4 Data API">
+        <SyncStatus data={automatic}/>
+        {automatic.notices.length>0&&<p>Some reports are unavailable due to GA4 reporting limits: {automatic.notices.map(k=>labels[k]).join(", ")}.</p>}
+      </Panel>}
+      {Object.entries(reports).map(([k,r])=><Report key={k} type={k} report={r} local={!!local[k]} automatic={!!automatic?.reports[k]}/>)}
+      {!capture&&!automatic&&!Object.keys(reports).length&&<p>Metrics unavailable.</p>}
+    </>;
+  }
   return <>
-    {social&&!Object.keys(reports).length&&<Panel title="Awaiting genuine Instagram Insights"/>}
-    {!social&&!Object.keys(reports).length&&<Panel title="Awaiting genuine PixelMerch GA4 data"><p>Web metrics are unavailable until GA4 synchronizes or a genuine aggregate CSV is imported.</p></Panel>}
     {error&&<p role="alert">{error}</p>}
-    {!social&&autoError&&<p role="status">{autoError} CSV reports remain available.</p>}
-    {!social&&<Realtime data={automatic}/>}
-    {automatic&&<Panel title="GA4 processed reporting period" badge="Actual · GA4 Data API">
-      <SyncStatus data={automatic}/>
-      <p>Dates follow the GA4 property time zone. Average engagement time uses foreground engagement seconds per active user. Daily user counts can overlap.</p>
-      {automatic.notices.length>0&&<p>GA4 sampling, thresholding or cardinality limited these reports: {automatic.notices.map(k=>labels[k]).join(", ")}.</p>}
-    </Panel>}
-    <Panel title="Import an aggregate report">
+    {!social&&autoError&&<p role="status">{autoError}</p>}
+    <Panel title={social?"Instagram data imports":"GA4 data imports"}>
       <p>Select the reporting dates and import an aggregate CSV without personal identifiers. Imports preview in this browser.</p>
       <div className="bi-filters">
         <label>Aggregate report type<select value={type} onChange={e=>{T(e.target.value);S({});M("")}}>{types.map(t=><option key={t} value={t}>{labels[t]}</option>)}</select></label>
@@ -164,6 +179,5 @@ export function Measured({social=false,state}) {
       </form>}
       <p role="status">{msg}</p>
     </Panel>
-    {Object.entries(reports).map(([k,r])=><Report key={k} type={k} report={r} local={!!local[k]} automatic={!!automatic?.reports[k]}/>)}
   </>;
 }

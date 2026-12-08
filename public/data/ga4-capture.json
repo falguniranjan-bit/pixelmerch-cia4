@@ -1,0 +1,44 @@
+{
+  "source": "Owner-supplied GA4 screenshot transcription",
+  "fromDate": "2026-11-10",
+  "toDate": "2026-12-07",
+  "activeUsers": 1,
+  "totalUsers": 1,
+  "newUsers": 1,
+  "sessions": 2,
+  "engagedSessions": 2,
+  "pageViews": 6,
+  "totalEvents": 15,
+  "averageEngagementSeconds": 46,
+  "revenue": 0,
+  "currency": "GBP",
+  "keyEvents": 0,
+  "channel": "AI Assistant",
+  "browser": "Safari",
+  "events": [
+    [
+      "page_view",
+      6
+    ],
+    [
+      "session_start",
+      2
+    ],
+    [
+      "view_item_list",
+      2
+    ],
+    [
+      "add_to_cart",
+      1
+    ],
+    [
+      "first_visit",
+      1
+    ],
+    [
+      "Other events (names unavailable)",
+      3
+    ]
+  ]
+}

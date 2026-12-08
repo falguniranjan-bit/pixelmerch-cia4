@@ -1,5 +1,10 @@
 # PixelMerch CIA 4 independent review
 
+## Published analytics evidence · 8 December 2026
+
+Published the 8 December Instagram account and seven independent content captures from SC.docx, with the reporting period marked unavailable. Published the owner-supplied GA4 screenshot transcription for 10 November–7 December as a dated baseline. Imports moved to Data methodology. Original captures remain private and the gallery uses creative-only crops. Automatic GA4 authorization remains pending.
+
+
 ## KPI-driven storefront redesign · 8 December 2026
 
 Editorial storefront, lifestyle discovery, mobile cart actions and guest checkout progress are linked to historical KPI findings in Merch Intelligence. Existing GA4 identifiers, consent, commerce events, published snapshots and CSV imports are preserved. See [design rationale and measurement boundary](docs/STOREFRONT_REDESIGN.md).
