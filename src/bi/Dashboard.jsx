@@ -43,7 +43,8 @@ import {
   pct,
 } from "./ui.jsx";
 import Actual, { actualMetrics } from "./Actual.jsx";
-import Studies from "./Studies.jsx";
+import Studies, { LinkBuilder } from "./Studies.jsx";
+import { CampaignCapture, ShoppingActivity } from "./CapturedInsights.jsx";
 import { Future, Pricing, bundleRows } from "./Scenarios.jsx";
 import Market from "./Market.jsx";
 import { Monitor, importedStages } from "./Monitor.jsx";
@@ -76,16 +77,10 @@ const pages = [
     "Explore delivered order lines across the 28-day reconstruction.",
   ],
   [
-    "social",
-    "Social media analytics",
-    MessagesSquare,
-    "Follow platform reach, engagement and clicks by post date.",
-  ],
-  [
     "campaigns",
     "Campaign intelligence",
     Radio,
-    "Compare campaign-level outcomes and prepare tagged links.",
+    "Review actual Instagram campaign performance and prepare tagged links.",
   ],
   [
     "products",
@@ -143,12 +138,13 @@ function Overview({ web, instagram }) {
     </Panel>
   </>;
 }
-function Funnel({ db }) {
+function Funnel({ db, capture }) {
   const [device, setDevice] = useState("");
   const deviceRows = ga.devices.filter((r) => !device || r[0] === device),
     actual = importedStages(db);
   return (
     <>
+      <ShoppingActivity data={capture} />
       <Panel title="Configured purchasing funnel" badge={source.ga}>
         <Bars rows={ga.funnel} />
         <Table
@@ -392,14 +388,17 @@ export default function Dashboard() {
   const instagram = useMeasured(true);
   useEffect(() => {
     const fn = () => {
-      setSlug(getSlug());
+      const next = getSlug();
+      if (next === "social") { location.replace("#/analytics/instagram"); return; }
+      setSlug(next);
       setOpen(false);
       window.scrollTo(0, 0);
     };
     window.addEventListener("hashchange", fn);
+    if (getSlug() === "social") fn();
     return () => window.removeEventListener("hashchange", fn);
   }, []);
-  const [id, title, , desc] = pages.find((p) => p[0] === slug) || pages[0];
+  const [id, title, , desc] = pages.find((p) => p[0] === (slug === "social" ? "instagram" : slug)) || pages[0];
   return (
     <div className="bi-shell">
       <aside className={open ? "bi-nav open" : "bi-nav"}>
@@ -458,9 +457,11 @@ export default function Dashboard() {
           ) : id === "instagram" ? (
             <Measured state={instagram} social />
           ) : id === "funnel" ? (
-            <Funnel db={db} />
-          ) : ["sales", "social", "campaigns"].includes(id) ? (
-            <Studies page={id} />
+            <Funnel db={db} capture={web.capture} />
+          ) : id === "sales" ? (
+            <Studies />
+          ) : id === "campaigns" ? (
+            <><CampaignCapture data={instagram.capture} web={web.capture} /><LinkBuilder /></>
           ) : id === "products" ? (
             <Products />
           ) : id === "pricing" ? (
@@ -470,7 +471,7 @@ export default function Dashboard() {
           ) : id === "projections" ? (
             <Future />
           ) : id === "monitor" || id === "recommendations" ? (
-            <Monitor db={db} rulesOnly={id === "recommendations"} />
+            <Monitor db={db} web={web.capture} instagram={instagram.capture} rulesOnly={id === "recommendations"} />
           ) : id === "actual" ? (
             <Measured state={web} />
           ) : (
@@ -479,7 +480,7 @@ export default function Dashboard() {
               <Panel title="Published analytics definitions">
                 <p>Instagram Insights screenshots were captured 8 December 2026. The reporting period is unavailable. The account snapshot and individual content snapshots cover separate scopes. Reported interaction totals are retained even when visible component counts do not sum to the total.</p>
                 <p>Interactions per viewer divides interactions by viewers. Account engagement divides engaged accounts by viewers. Link taps per profile visit divides taps by visits. Views per viewer divides views by viewers. These are descriptive ratios. Follower and format shares come from Instagram.</p>
-                <p>The GA4 dated baseline uses the owner’s screenshot transcription for 10 November–7 December 2026. The tiny sample and unknown visitor mix limit interpretation. The separate tagged redesign test is excluded from this baseline. Average engagement uses seconds per active user. Event counts cannot establish ordered funnel progression.</p>
+                <p>The 1–8 December 2026 GA4 baseline uses six dated exports and the Reports snapshot. It replaces the overlapping November baseline. The small sample includes tagged automation and the remaining visitor mix is unverified. Average engagement uses seconds per active user. Event counts cannot establish ordered funnel progression.</p>
               </Panel>
               <Measured state={web} management />
               <Measured state={instagram} social management />

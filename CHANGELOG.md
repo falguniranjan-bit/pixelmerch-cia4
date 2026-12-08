@@ -1,5 +1,10 @@
 # Change history
 
+## December GA4 exports and social reporting
+
+The published GA4 baseline now covers 1–8 December 2026 using six validated exports and the Reports snapshot. It replaces the overlapping November capture. Captured metric scopes, automation and limitations are documented in [December GA4 provenance](docs/DECEMBER_GA4_EVIDENCE.md). Actual Instagram replaces reconstructed social reporting in active dashboards. CIA 2 references remain accessible in Data methodology.
+
+
 ## Published analytics evidence · 8 December 2026
 
 Published the 8 December Instagram account and seven independent content captures from SC.docx, with the reporting period marked unavailable. Published the owner-supplied GA4 screenshot transcription for 10 November–7 December as a dated baseline. Imports moved to Data methodology. Original captures remain private and the gallery uses creative-only crops. Automatic GA4 authorization remains pending.

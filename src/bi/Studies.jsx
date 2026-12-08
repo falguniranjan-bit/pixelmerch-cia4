@@ -5,24 +5,19 @@ import {
   historical as hist,
   generate,
   sum,
-  ratio,
   metrics,
   group,
-  compareCampaigns,
   campaigns,
   utm,
 } from "./model.js";
 import {
-  Badge,
   Panel,
   Cards,
   Bars,
   Plot,
   Select,
-  Table,
   num,
   usd,
-  pct,
 } from "./ui.jsx";
 const records = generate();
 const unique = (rows, k) => [...new Set(rows.map((r) => r[k]))].sort();
@@ -33,7 +28,7 @@ const plan = [
   "work_smarter",
   "website_launch",
 ];
-function LinkBuilder() {
+export function LinkBuilder() {
   const [base, setBase] = useState(
       location.origin + location.pathname + "#/shop",
     ),
@@ -117,12 +112,9 @@ function LinkBuilder() {
     </Panel>
   );
 }
-export default function Studies({ page }) {
+export default function Studies() {
   const [f, set] = useState({});
-  const change = (k, v) => set({ ...f, [k]: v }),
-    salesPage = page === "sales",
-    socialPage = page === "social",
-    campaignPage = page === "campaigns";
+  const change = (k, v) => set({ ...f, [k]: v });
   const match = (r) =>
     (!f.start || r.date >= f.start) &&
     (!f.end || r.date <= f.end) &&
@@ -132,16 +124,8 @@ export default function Studies({ page }) {
         match(r) &&
         (!f.category || r.category === f.category) &&
         (!f.product || r.product === f.product),
-    ),
-    social = records.social.filter(
-      (r) => match(r) && (!f.platform || r.platform === f.platform),
     );
-  const { sales: value, orders, aov, delivered } = metrics(sales),
-    posts = social.length,
-    clicks = sum(social, "clicks"),
-    engagement = sum(social, "engagement"),
-    reach = sum(social, "reach"),
-    cc = compareCampaigns(sales, social);
+  const { sales: value, orders, aov, delivered } = metrics(sales);
   const dates = (rows, k) =>
     group(rows, "date", k).sort((a, b) => a[0].localeCompare(b[0]));
   return (
@@ -174,8 +158,7 @@ export default function Studies({ page }) {
           value={f.campaign || ""}
           set={(v) => change("campaign", v)}
         />
-        {salesPage &&
-          ["category", "product"].map((k) => (
+        {["category", "product"].map((k) => (
             <Select
               key={k}
               all
@@ -185,19 +168,9 @@ export default function Studies({ page }) {
               set={(v) => change(k, v)}
             />
           ))}
-        {socialPage && (
-          <Select
-            all
-            label="Platforms"
-            options={unique(records.social, "platform")}
-            value={f.platform || ""}
-            set={(v) => change("platform", v)}
-          />
-        )}
         <button onClick={() => set({})}>Reset filters</button>
       </div>
-      {salesPage && (
-        <>
+      <>
           <Cards
             badge={source.sim}
             entries={[
@@ -258,96 +231,7 @@ export default function Studies({ page }) {
               different totals.
             </p>
           </Panel>
-        </>
-      )}
-      {socialPage && (
-        <>
-          <Cards
-            badge={source.sim}
-            entries={[
-              ["Posts", num(posts)],
-              ["Summed post reach", num(reach)],
-              ["Impressions", num(sum(social, "impressions"))],
-              ["Link clicks", num(clicks)],
-              ["Likes", num(sum(social, "likes"))],
-              ["Comments", num(sum(social, "comments"))],
-              ["Shares", num(sum(social, "shares"))],
-              ["Saves", num(sum(social, "saves"))],
-              ["Engagement / post reach", pct(ratio(engagement, reach))],
-              ["Clicks per post", num(posts ? clicks / posts : null, 2)],
-            ]}
-          />
-          <Panel title="Daily content interactions" badge={source.sim}>
-            <Plot rows={dates(social, "engagement")} ylabel="Interactions" />
-          </Panel>
-          <div className="bi-split">
-            {["platform", "content", "campaign"].map((k) => (
-              <Panel key={k} title={"Link clicks by " + k} badge={source.sim}>
-                <Bars rows={group(social, k, "clicks")} />
-              </Panel>
-            ))}
-          </div>
-          <p>
-            Engagement rate divides total likes, comments, shares and saves by
-            summed post reach. A viewer can be counted in several posts.
-          </p>
-        </>
-      )}
-      {campaignPage && (
-        <>
-          <Cards
-            badge={source.sim}
-            entries={[
-              ["Delivered sales", usd(value)],
-              ["Campaign clicks", num(clicks)],
-              ["Posts", num(posts)],
-            ]}
-          />
-          <Panel title="Sales and social response" badge={source.sim}>
-            <Plot
-              scatter
-              rows={cc.map((r) => [r.clicks, r.sales, r.campaign])}
-              xlabel="Link clicks"
-              ylabel="Delivered sales"
-              fmt={(v) => "$" + num(v)}
-            />
-            <Table
-              headers={[
-                "Campaign",
-                "Sales",
-                "Clicks",
-                "Sales share",
-                "Click share",
-                "Clicks per post",
-              ]}
-              rows={cc.map((r) => [
-                r.campaign,
-                r.sales,
-                r.clicks,
-                ratio(r.sales, value),
-                ratio(r.clicks, clicks),
-                r.posts ? r.clicks / r.posts : null,
-              ])}
-              format={{ 1: usd, 2: num, 3: pct, 4: pct, 5: (v) => num(v, 2) }}
-            />
-          </Panel>
-          <p>
-            Delivered sales and post clicks are aggregated independently by
-            campaign. Individual purchases cannot be attributed to clicks.
-          </p>
-          <Panel title="Previously reported campaigns" badge={source.past}>
-            <Table
-              headers={["Campaign", "Clicks", "Delivered sales", "Posts"]}
-              rows={hist.campaigns}
-              format={{ 1: num, 2: usd, 3: num }}
-            />
-          </Panel>
-          <LinkBuilder />
-          <a className="bi-link" href="#/analytics/actual">
-            Import actual campaign results
-          </a>
-        </>
-      )}
+      </>
     </>
   );
 }

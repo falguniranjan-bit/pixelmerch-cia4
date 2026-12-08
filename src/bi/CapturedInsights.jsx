@@ -5,7 +5,7 @@ import { percentage } from "./measured.js";
 const date = new Intl.DateTimeFormat("en-GB",{day:"numeric",month:"long",year:"numeric",timeZone:"UTC"});
 export const captureLabel = (a,social) => social
   ? "Captured "+date.format(new Date(a.captureDate))+" · Reporting period unavailable"
-  : date.formatRange(new Date(a.fromDate),new Date(a.toDate))+" · Owner-supplied GA4 transcription";
+  : date.formatRange(new Date(a.fromDate),new Date(a.toDate))+" · GA4 exports and Reports snapshot";
 
 export const instagramCards = (a) => [
   ["Views", a.views], ["Viewers", a.viewers], ["Interactions", a.interactions],
@@ -16,7 +16,7 @@ export const webCaptureCards = (a) => [
   ["Active users", a.activeUsers], ["Total users", a.totalUsers], ["New users", a.newUsers],
   ["Sessions", a.sessions], ["Engaged sessions", a.engagedSessions], ["Page views", a.pageViews],
   ["Total events", a.totalEvents], ["Engagement rate", pct(percentage(a.engagedSessions, a.sessions))],
-  ["Avg. engagement per active user", a.averageEngagementSeconds+" sec"],
+  ["Demo order completion events", a.demoEvents],
 ];
 
 const rank = (campaigns, metric) => campaigns.map(row=>[row.title,row[metric]]).sort((a,b)=>b[1]-a[1]);
@@ -78,18 +78,93 @@ export function InstagramCapture({data}) {
   </>;
 }
 
+export function ShoppingActivity({data}) {
+  if (!data) return null;
+  const order = ["view_item_list","select_item","view_item","add_to_cart","view_cart","remove_from_cart","view_promotion","select_promotion","begin_checkout","demo_order_complete"];
+  const rows = order.map(name=>data.events.find(row=>row[0]===name)).filter(Boolean);
+  return <Panel title="Recorded shopping behavior" badge="Actual · GA4 events">
+    <p>{captureLabel(data,false)}. Users may appear in several event rows. These records do not establish event sequence or conversion. Demo completions are simulated.</p>
+    <Table name="ga4-shopping" headers={["Event","Events","Total users"]} rows={rows}/>
+  </Panel>;
+}
+
+export function CampaignCapture({data,web}) {
+  if (!data) return null;
+  const {account,campaigns}=data;
+  const top=rank(campaigns,"views")[0];
+  const discovery=rank(campaigns,"nonFollowerViewShare")[0];
+  const sessions=web?.traffic.find(row=>row[0]==="Organic Social")?.[1];
+  return <>
+    <Panel title="Instagram campaign performance" badge="Actual · Instagram Insights">
+      <p>{captureLabel(data,true)}</p>
+      <Cards entries={[["Reel share of interactions",pct(account.reelInteractionShare)],["External link taps",account.linkTaps]]}/>
+      <Bars rows={rank(campaigns,"views")}/>
+      <p>{top[0]} led content views and interactions. {discovery[0]} led non-follower view share at {pct(discovery[1])}.</p>
+      <a className="bi-link" href="#/analytics/instagram">View Instagram Insights</a>
+    </Panel>
+    {sessions!=null&&<Panel title="Website acquisition context" badge="Actual · GA4">
+      <p>{sessions} Organic Social sessions · {captureLabel(web,false)}. The exports do not link Instagram taps to individual GA4 sessions.</p>
+    </Panel>}
+  </>;
+}
+
 export function WebCapture({data:a}) {
   if (!a) return null;
+  const gbp=value=>new Intl.NumberFormat("en-GB",{style:"currency",currency:a.currency}).format(value);
+  const decimals=value=>num(value,2);
+  const share=value=>pct(value*100);
   return <>
     <Panel title="Website performance" badge="Actual · GA4">
-      <p>{captureLabel(a,false)} · {num(a.totalUsers)} reported user</p>
-      <Cards entries={[...webCaptureCards(a),["Views per active user",num(a.pageViews/a.activeUsers,2)],
-        ["Recorded revenue",new Intl.NumberFormat("en-GB",{style:"currency",currency:a.currency}).format(a.revenue)],["Key events",a.keyEvents]]}/>
-      <p>Recorded acquisition channel: <strong>{a.channel}</strong> · Browser: <strong>{a.browser}</strong></p>
+      <p>{captureLabel(a,false)} · Includes recorded demonstration activity</p>
+      <Cards entries={[...webCaptureCards(a),
+        ["Bounce rate",pct(percentage(a.sessions-a.engagedSessions,a.sessions))],
+        ["Avg. engagement per active user",num(a.averageEngagementSeconds,1)+" sec"],
+        ["Avg. session engagement",decimals(a.averageSessionEngagementSeconds)+" sec"],
+        ["Views per active user",num(a.viewsPerActiveUser,1)],
+        ["Events per session",decimals(a.totalEvents/a.sessions)],
+        ["Sessions per active user",decimals(a.sessions/a.activeUsers)],
+        ["Recorded revenue",gbp(a.revenue)],["Key events",a.keyEvents],["Users associated with demo completions",a.demoUsers]]}/>
+      <p>The Reports snapshot displays {a.snapshotEngagementLabel} average engagement per active user. The pages export reports {num(a.averageEngagementSeconds,1)} seconds.</p>
+    </Panel>
+    <Panel title="Traffic acquisition">
+      <Bars rows={a.traffic.map(([channel,sessions])=>[channel,sessions])}/>
+      <Table name="ga4-traffic" headers={["Session channel","Sessions","Engaged sessions","Engagement","Events","Avg. session engagement (sec)","Session share"]}
+        rows={a.traffic.map(row=>[...row,percentage(row[1],a.sessions)])} format={{3:share,5:decimals,6:pct}}/>
+      <p>Direct and Organic Social tied at six sessions each. Channel labels alone cannot distinguish human and automated activity.</p>
+    </Panel>
+    <Panel title="Session source and medium">
+      <Table name="ga4-session-source" headers={["Session source / medium","Sessions"]} rows={a.sourceMedium}/>
+      <p>The codex_cloud / automation row identifies one tagged automation session. The activity type of the other sessions is unverified.</p>
+    </Panel>
+    <Panel title="First-user acquisition">
+      <Table name="ga4-first-user" headers={["First-user channel","Total users","New users","Returning users","Events","Avg. engagement (sec)","Engaged sessions per active user"]}
+        rows={a.userAcquisition} format={{5:decimals,6:decimals}}/>
+      <p>New and returning users can overlap. First-user channels differ in scope from session channels.</p>
+    </Panel>
+    <Panel title="Page performance">
+      <Table name="ga4-base-path" headers={["Page path","Views","Active users","Views per active user","Avg. engagement (sec)","Events","Key events","Revenue"]}
+        rows={a.pages} format={{3:decimals,4:decimals,7:gbp}}/>
+      <Bars rows={a.topPages.map(([label,views])=>[label,views])}/>
+      <Table name="ga4-top-pages" headers={["Visible page title","Views","Active users","Events"]} rows={a.topPages}/>
+      <p>Hash routes share the base path in the path report. The Reports snapshot shows seven top titles. Their user counts can overlap.</p>
     </Panel>
     <Panel title="Recorded event activity">
-      <Bars rows={a.events}/>
-      <p>Counts include repeat actions. Three events had no individually visible names. This sample is too small to infer shopping behavior.</p>
+      <Bars rows={a.events.map(([name,count])=>[name,count])}/>
+      <Table name="ga4-events" headers={["Event","Event count","Total users"]} rows={a.events}/>
+    </Panel>
+    <ShoppingActivity data={a}/>
+    <Panel title="Browser Analytics">
+      <div className="bi-split">
+        <div><h3>Active users by browser</h3><Bars rows={a.browsers.map(([label,users])=>[label,users])}/></div>
+        <div><h3>Engagement by browser</h3><Bars rows={a.browsers.map(([label,,,rate])=>[label,100*rate])} fmt={pct}/></div>
+      </div>
+      <Table name="ga4-browsers" headers={["Browser","Active users","Engaged sessions","Engagement","Events","Avg. engagement (sec)"]}
+        rows={a.browsers} format={{3:share,5:decimals}}/>
+      <p>The source export uses Browser. Device categories require a separate report.</p>
+    </Panel>
+    <Panel title="Landing page">
+      <Table name="ga4-landing" headers={["Landing page","Sessions","Active users","New users","Avg. session engagement (sec)","Key events","Revenue"]}
+        rows={a.landing} format={{4:decimals,6:gbp}}/>
     </Panel>
   </>;
 }

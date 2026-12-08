@@ -59,7 +59,7 @@ export const importedStages = (db) =>
     ),
   );
 const normal = (a, b) => (a != null && b != null ? ratio(a, b) : null);
-export function Monitor({ db, rulesOnly = false }) {
+export function Monitor({ db, web, instagram, rulesOnly = false }) {
   const [overrides, set] = useState(() => readLocal("thresholds", {})),
     m = actualMetrics(db),
     s = importedStages(db),
@@ -121,7 +121,7 @@ export function Monitor({ db, rulesOnly = false }) {
       "Engagement rate",
       "Engaged sessions / sessions",
       ga.engagement,
-      m.engagement,
+      m.engagement ?? normal(web?.engagedSessions,web?.sessions),
       50,
       "min",
       "Improve landing-page relevance.",
@@ -140,7 +140,7 @@ export function Monitor({ db, rulesOnly = false }) {
       "Social referral sessions",
       "Sessions in social channels",
       724,
-      m.social,
+      m.social ?? web?.traffic.find(row=>row[0]==="Organic Social")?.[1],
       100,
       "min",
       "Review tagged social calls to action.",
@@ -215,7 +215,7 @@ export function Monitor({ db, rulesOnly = false }) {
               .reduce((a, r) => a + r.sessions, 0),
             m.sessions,
           )
-        : null,
+        : normal(web?.traffic.find(row=>row[0]==="Unassigned")?.[1],web?.sessions),
       5,
       "max",
       "Improve campaign UTM tagging.",
@@ -241,7 +241,7 @@ export function Monitor({ db, rulesOnly = false }) {
         "post",
         "reel",
         "account",
-      ].filter((k) => !db[k]).length,
+      ].filter((k) => !db[k] && !(web && ["traffic","events"].includes(k)) && !(instagram && ["post","reel","account"].includes(k))).length,
       0,
       "max",
       "Collect and import missing reports.",
@@ -258,22 +258,17 @@ export function Monitor({ db, rulesOnly = false }) {
             "begin_checkout",
             "demo_order_complete",
           ].filter((k) => !db.events.some((r) => r.event_name === k)).length
-        : null,
+        : web ? ["view_item","add_to_cart","begin_checkout","demo_order_complete"].filter(name=>!web.events.some(([event])=>event===name)).length : null,
       0,
       "max",
       "Test consented events in GA4 DebugView.",
       "count",
     ],
     [
-      "Social engagement",
-      "Summed post interactions / summed post reach",
+      "Instagram account engagement",
+      "Accounts engaged / account viewers",
       null,
-      db.post
-        ? ratio(
-            db.post.reduce((a, r) => a + r.engagement, 0),
-            db.post.reduce((a, r) => a + r.reach, 0),
-          )
-        : null,
+      normal(instagram?.account.accountsEngaged,instagram?.account.viewers),
       3,
       "min",
       "Review content formats and audience targeting.",
@@ -401,6 +396,15 @@ export function Monitor({ db, rulesOnly = false }) {
             />
           </Panel>
         </>
+      )}
+      {rulesOnly && (web || instagram) && (
+        <Panel title="Recommended next tests">
+          <ul>
+            {web&&<li>Continue testing organic social alongside direct acquisition. Both channels recorded six sessions. Collect a larger sample with tagged QA classified separately.</li>}
+            {instagram&&<li>Test stronger profile-to-store calls to action and product demonstration reels. Review non-follower view share and link taps over comparable periods.</li>}
+            <li>Collect device-category and ordered funnel reports before evaluating mobile or checkout conversion. Monitor product selection, cart activity and repeat visits in the meantime.</li>
+          </ul>
+        </Panel>
       )}
       {rulesOnly && (
         <Panel title="From historical problem to implementation">

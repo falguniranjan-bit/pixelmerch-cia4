@@ -1,5 +1,5 @@
 import React from "react";
-import { Panel, pct } from "./ui.jsx";
+import { Panel, Table, pct } from "./ui.jsx";
 import { ga, ratio } from "./model.js";
 
 const users = ga.funnel.map(([, count]) => count);
@@ -72,7 +72,16 @@ export default function DesignRationale() {
   return <>
     <Panel title="Evidence and scope">
       <p>The historical metrics are from CIA 1, 24 September–21 October 2026. The reference screenshots show the public Google Merch Shop during the redesign review. The screenshots document visible layouts and the targets remain proposals. The Google checkout reference shows basket review at checkout entry.</p>
-      <p><a className="bi-link" href={google}>Google Merch Shop</a> · <a className="bi-link" href="#/">PixelMerch storefront</a> · <a className="bi-link" href="#/analytics/historical-actual">CIA 1 figures</a></p>
+      <p><a className="bi-link" href="https://shop.googlemerchandisestore.com/">Google Merch Shop</a> · <a className="bi-link" href="#/">PixelMerch storefront</a> · <a className="bi-link" href="#/analytics/historical-actual">CIA 1 figures</a></p>
+    </Panel>
+    <Panel title="Historical finding to measurement">
+      <Table name="design-mapping" headers={["Historical finding","Proposed improvement","Implemented feature","KPI to monitor"]}
+        rows={[
+          ...changes.map(c=>[c.finding,c.benefit,c.improvement,c.measure]),
+          ["Unassigned traffic in CIA 1","Improve attribution","Tagged campaigns and dedicated collection landing routes","Unassigned session share and tagged sessions"],
+          ["Retention measurement gap","Measure repeat visits","Persistent wishlist and integrated reporting","Deduplicated returning-user share"],
+        ]}/>
+      <a className="bi-link" href="#/analytics/funnel">View recorded shopping activity</a>
     </Panel>
     {changes.map(({title, finding, problem, reference, pixelmerch, improvement, measure, target, benefit}) => (
       <Panel key={title} title={title}>
