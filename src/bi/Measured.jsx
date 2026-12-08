@@ -2,7 +2,6 @@ import React,{useEffect,useState} from "react";
 import Papa from "papaparse";
 import {reportFields,socialReports,mapRow,validateReport,validateSnapshot,validateAutomaticGA4,funnelKPIs,percentage,interactions} from "./measured.js";
 import {Panel,Table,Cards,Bars,Plot,num,pct,readLocal,writeLocal} from "./ui.jsx";
-import {WebDemo} from "./WebDemo.jsx";
 
 export const webTitle="Actual Web Analytics · PixelMerch GA4";
 export const socialTitle="Actual Social Media Analytics · Instagram Insights";
@@ -31,6 +30,11 @@ export function useMeasured(social=false) {
   return {published:publicReports,automatic,manualPublished:published||{},local,reports:{...publicReports,...local},save,error,autoError};
 }
 const period=r=>r.from+" to "+r.to;
+function SyncStatus({data}) {
+  const age = Date.now() - Date.parse(data.updatedAt);
+  const status = age > 90 * 60 * 1000 ? "Delayed" : "Recent snapshot";
+  return <p><strong>{status}</strong> · Last successful sync {data.updatedAt} · Processed period {period(data)}</p>;
+}
 function Realtime({data,compact=false}){
   const r=data?.realtime;
   if(!r)return null;
@@ -46,13 +50,13 @@ function summary(social,reports) {
     return [reports.account,latest?[["Followers",num(latest.followers)],["Accounts reached",num(latest.reach)],["Content interactions",num(latest.interactions)]]:[]];
   }
   const a=reports.audience?.rows[0];
-  return [reports.audience,a?[["Total users",num(a.total_users)],["Sessions",num(a.sessions)],["Engagement rate",pct(percentage(a.engaged_sessions,a.sessions))]]:[]];
+  return [reports.audience,a?[["Total users",num(a.total_users)],["Active users",num(a.active_users)],["New users",num(a.new_users)],["Sessions",num(a.sessions)],["Engaged sessions",num(a.engaged_sessions)],["Engagement rate",pct(percentage(a.engaged_sessions,a.sessions))],["Bounce rate",pct(a.engaged_sessions==null?null:percentage(a.sessions-a.engaged_sessions,a.sessions))],["Page views",num(a.views)],["Avg. engagement (sec/user)",num(a.avg_engagement_seconds,2)]]:[]];
 }
 export function ActualSummary({social=false,state}) {
   const [report,cards]=summary(social,state.published);
-  if(!social&&!state.automatic&&!Object.keys(state.published).length)return <WebDemo compact/>;
   return <><Panel title={social?socialTitle:webTitle} badge="Actual · Published reports">
     <p>{report?period(report)+" · Updated "+report.updatedAt:"Awaiting genuine published "+(social?"Instagram Insights":"PixelMerch GA4 aggregates")+". Reporting period pending."}</p>
+    {!social&&state.automatic&&<SyncStatus data={state.automatic}/>}
     {cards.length>0&&<Cards badge="Actual" entries={cards}/>}
     <a className="bi-link" href={social?"#/analytics/instagram":"#/analytics/actual"}>Open analytics and imports</a>
     <p>{social?"Review reach and interactions by published content format before selecting the next promotion.":"Use the measured acquisition and ordered funnel reports to identify where visitors need clearer navigation or checkout guidance."}</p>
@@ -71,11 +75,19 @@ function Report({type,report,local,automatic}) {
   const headers=fields.map(readable);
   if(engagement) headers.push(["post","reel"].includes(type)?"Interactions / reach (%)":"Engaged sessions / sessions (%)");
   const formats=engagement?{[headers.length-1]:pct}:{};
+  if(type==="audience") {
+    headers.push("Bounce rate");
+    formats[headers.length-1]=pct;
+    renderRows.forEach((row,i)=>{
+      const {sessions,engaged_sessions}=report.rows[i];
+      row.push(engaged_sessions==null?null:percentage(sessions-engaged_sessions,sessions));
+    });
+  }
   if(fields.includes("thumbnail")) formats[fields.indexOf("thumbnail")]=v=>v?<img src={v} alt="Published content thumbnail" width="72"/>:"Unavailable";
   const chartMetric={acquisition:"sessions",sources:"sessions",campaigns:"sessions",device:"sessions",events:"event_count",products:"views",post:"reach",reel:"reach"}[type];
   const group=new Map();
   if(chartMetric)report.rows.forEach(row=>{
-    const label=row.channel||row.source||row.campaign||row.device||row.event_name||row.sku||row.title;
+    const label=row.channel||(row.medium?row.source+" / "+row.medium:row.source)||row.campaign||row.device||row.event_name||row.sku||row.title;
     if(row[chartMetric]!=null)group.set(label,(group.get(label)||0)+row[chartMetric]);
   });
   const ranking=[...group].sort((a,b)=>b[1]-a[1]).slice(0,8);
@@ -88,7 +100,7 @@ function Report({type,report,local,automatic}) {
     {["post","reel"].includes(type)&&ranking.length>0&&<p>Highest summed reported reach in this report is {ranking[0][0]} ({num(ranking[0][1])}). Reach across different content can overlap.</p>}
     {points.length>0&&<Plot rows={points} ylabel={readable(timeMetric)}/>}
     <Table headers={headers} rows={renderRows} format={formats} name={"actual-"+type}/>
-    {type==="events"&&<p>Event counts include repeat actions. Use the ordered user funnel for progression rates.</p>}
+    {type==="events"&&<p>Event counts include repeat actions. Demo checkout events represent simulated completions. Funnel progression requires a separate ordered user report.</p>}
   </Panel>;
 }
 
@@ -126,12 +138,13 @@ export function Measured({social=false,state}) {
   }
   return <>
     {social&&!Object.keys(reports).length&&<Panel title="Awaiting genuine Instagram Insights"/>}
-    {!social&&!automatic&&!Object.keys(reports).length&&<WebDemo/>}
+    {!social&&!Object.keys(reports).length&&<Panel title="Awaiting genuine PixelMerch GA4 data"><p>Web metrics are unavailable until GA4 synchronizes or a genuine aggregate CSV is imported.</p></Panel>}
     {error&&<p role="alert">{error}</p>}
     {!social&&autoError&&<p role="status">{autoError} CSV reports remain available.</p>}
     {!social&&<Realtime data={automatic}/>}
     {automatic&&<Panel title="GA4 processed reporting period" badge="Actual · GA4 Data API">
-      <p>{period(automatic)} in the property time zone. Last successful sync {automatic.updatedAt} (UTC). Average engagement time uses foreground engagement seconds per active user. Daily user counts can overlap.</p>
+      <SyncStatus data={automatic}/>
+      <p>Dates follow the GA4 property time zone. Average engagement time uses foreground engagement seconds per active user. Daily user counts can overlap.</p>
       {automatic.notices.length>0&&<p>GA4 sampling, thresholding or cardinality limited these reports: {automatic.notices.map(k=>labels[k]).join(", ")}.</p>}
     </Panel>}
     <Panel title="Import an aggregate report">

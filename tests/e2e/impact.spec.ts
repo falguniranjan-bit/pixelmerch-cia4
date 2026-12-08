@@ -18,13 +18,12 @@ test("public GA4 snapshot distinguishes processed and Realtime metrics", async (
 
 test("actual reports await genuine data and valid aggregate CSV previews locally", async ({page})=>{
   await page.goto("/#/analytics/actual");
-  await expect(page.getByRole("heading",{name:"Web Analytics Overview"})).toBeVisible();
-  await expect(page.getByText("Data source: Synthetic web analytics",{exact:true})).toHaveCount(1);
+  await expect(page.getByRole("heading",{name:"Awaiting genuine PixelMerch GA4 data"})).toBeVisible();
   await page.getByLabel("Reporting start").fill("2026-12-07");
   await page.getByLabel("Reporting end").fill("2026-12-07");
   await page.getByLabel("Choose aggregate CSV").setInputFiles({name:"test.csv",mimeType:"text/csv",buffer:Buffer.from("Total users,Sessions,Engaged sessions\n9,10,7")});
   await expect(page.getByText("70%",{exact:true})).toBeVisible();
-  await expect(page.getByText("Data source: Synthetic web analytics",{exact:true})).toHaveCount(0);
+  await expect(page.getByRole("heading",{name:"Awaiting genuine PixelMerch GA4 data"})).toHaveCount(0);
   await page.reload();
   await expect(page.getByText("70%",{exact:true})).toBeVisible();
 });

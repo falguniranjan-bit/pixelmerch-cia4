@@ -1,6 +1,10 @@
 # Change history
 
-The presentation view labels fallback figures once as synthetic web analytics. The owner-reported GA4 Realtime observation is recorded in Data methodology. Genuine reports remain separate.
+The temporary viva web dataset has been removed. Dashboard web metrics require genuine GA4 snapshots or aggregate imports. The owner-reported Realtime observation remains in Data methodology.
+
+## Automated GA4 reporting
+
+Removed the viva web figures. Added keyless authentication, twice-hourly scheduling, source/medium aggregates, freshness status and snapshot retention on manual deployments. Tested the production build, TypeScript, unit suite and GA4/Instagram browser tests.
 
 ## 8 December 2026
 

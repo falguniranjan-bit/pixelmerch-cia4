@@ -1,10 +1,10 @@
 # PixelMerch release status
 
-The presentation view labels fallback figures once as synthetic web analytics. The owner-reported GA4 Realtime observation is recorded in Data methodology. Genuine reports remain separate.
+The temporary viva web dataset has been removed. Dashboard web metrics require genuine GA4 snapshots or aggregate imports. The owner-reported Realtime observation remains in Data methodology.
 
 ## Automatic GA4 reporting · 8 December 2026
 
-The owner confirmed genuine PixelMerch traffic in Google Analytics Realtime. The public dashboard supports a separately authorized, scheduled GA4 Data API snapshot. The first authenticated sync requires the owner to grant access to a read-only service account and configure the repository secret. Manual CSV import and publication remain available. [Setup and fallback](docs/AUTOMATIC_GA4_SYNC.md)
+The owner confirmed genuine PixelMerch traffic in Google Analytics Realtime. The public dashboard supports a separately authorized, scheduled GA4 Data API snapshot. The first authenticated sync requires the owner to grant property Viewer access and configure keyless GitHub authentication or the fallback secret. Manual CSV import and publication remain available. [Setup and fallback](docs/AUTOMATIC_GA4_SYNC.md)
 
 Version 1.0.0. Latest development date 7 December 2026. The dashboard presents actual PixelMerch GA4, actual Instagram Insights and synthetic educational sales independently. The local pre-audit backup SHA-256 is 272043C38F4F8D96B8CE792A77AD3F2ECF5F2A4B02254C4BE40A6ACB828C25FD.
 

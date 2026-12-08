@@ -286,7 +286,7 @@ function Methodology() {
   return (
     <>
       <Panel title="GA4 tracking verification">
-        <p>The owner observed one active user in the GA4 Realtime console during the integration test. PixelMerch displays synthetic web metrics when genuine reports are unavailable.</p>
+        <p>The owner observed one active user in the GA4 Realtime console during the integration test. The scheduled dashboard snapshots require separate read-only reporting authorization.</p>
       </Panel>
       <Panel title="Sources and interpretation">
         <Table

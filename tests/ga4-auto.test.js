@@ -20,14 +20,14 @@ test("GA4 report queries use the approved stream and produce separate dated snap
     if(realtime && !dimension)response.rows=[row([],[3,7,12])];
     if(realtime && dimension==="eventName")response.rows=[row(["page_view"],[7])];
     if(!realtime && !dimension)response.rows=[row([],[8,6,2,9,4,10,60])];
-    if(dimension==="sessionSource")response.rows=[row(["user@example.com"],[2,1]),row(["random-secret"],[1,0]),row(["instagram"],[4,2])];
+    if(dimension==="sessionSource")response.rows=[row(["user@example.com","private@example.com"],[2,1]),row(["random-secret","random-private-medium"],[1,0]),row(["instagram","social"],[4,2])];
     if(dimension==="deviceCategory")response.metadata.subjectToThresholding=true;
     return {ok:true,json:async()=>response};
   }});
   assert.equal(calls,9);
   assert.deepEqual([data.from,data.to],["2026-11-11","2026-12-08"]);
   assert.equal(data.reports.audience.rows[0].avg_engagement_seconds,10);
-  assert.deepEqual(data.reports.sources.rows,[{source:"Other source",sessions:3,engaged_sessions:1},{source:"Instagram",sessions:4,engaged_sessions:2}]);
+  assert.deepEqual(data.reports.sources.rows,[{source:"Other source",medium:"Other medium",sessions:3,engaged_sessions:1},{source:"Instagram",medium:"social",sessions:4,engaged_sessions:2}]);
   assert.deepEqual(data.notices,["device"]);
   assert.equal(data.realtime.activeUsers,3);
   assert.doesNotMatch(JSON.stringify(data),/user@example|random-secret|fixture/);

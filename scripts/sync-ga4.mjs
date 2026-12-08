@@ -12,6 +12,8 @@ const safeSource = value => {
   const known={"(direct)":"Direct",google:"Google",bing:"Bing",facebook:"Facebook","facebook.com":"Facebook"};
   return Object.hasOwn(known,label)?known[label]:"Other source";
 };
+const approvedMedia = new Set(["(none)","(not set)","organic","referral","social","organic_social","paid_social","cpc","ppc","email","display","messaging","sms"]);
+const safeMedium = value => approvedMedia.has(value?.toLowerCase()) ? value.toLowerCase() : "Other medium";
 const tokenEndpoint="https://oauth2.googleapis.com/token";
 export async function readOnlyToken(credentials, fetcher=fetch){
   let account;
@@ -46,7 +48,7 @@ function propertyDay(date, zone) {
 }
 function responseRows(response) {
   if (response.metadata?.subjectToThresholding || response.metadata?.samplingMetadatas?.some(s=>Number(s.samplesReadCount)<Number(s.samplingSpaceSize))) return null;
-  if (response.metadata?.dataLossFromOtherRow) return null;
+  if (response.metadata?.dataLossFromOtherRow || response.rowCount > (response.rows?.length ?? 0)) return null;
   return (response.rows||[]).map(row=>({
     dimensions:(row.dimensionValues||[]).map(v=>v.value),
     metrics:(row.metricValues||[]).map(v=>v.value===""||v.value==null?null:Number(v.value)),
@@ -58,7 +60,7 @@ function aggregate(rows, key, mapped) {
     const label=key(row.dimensions);
     if (!label) continue;
     const current=groups.get(label)||mapped(label);
-    for(const [index,name] of Object.keys(current).slice(1).entries()){
+    for(const [index,name] of Object.keys(current).filter(name=>name==="sessions"||name==="engaged_sessions").entries()){
       const n=row.metrics[index];
       current[name]=n==null||current[name]===null?null:(current[name]??0)+n;
     }
@@ -88,7 +90,7 @@ export async function syncGA4({property,stream,token,fetcher=fetch,clock=()=>new
   const [audience,channels,sources,devices,trend,events,campaigns,recent,recentEvents]=await Promise.all([
     request(false,[],["totalUsers","activeUsers","newUsers","sessions","engagedSessions","screenPageViews","userEngagementDuration"]),
     request(false,["sessionDefaultChannelGroup"],["sessions","engagedSessions"]),
-    request(false,["sessionSource"],["sessions","engagedSessions"]),
+    request(false,["sessionSource","sessionMedium"],["sessions","engagedSessions"]),
     request(false,["deviceCategory"],["sessions","engagedSessions"]),
     request(false,["date"],["totalUsers","sessions","engagedSessions","eventCount"]),
     request(false,["eventName"],["eventCount"],{dimensionFilter:selectedEvents}),
@@ -111,7 +113,10 @@ export async function syncGA4({property,stream,token,fetcher=fetch,clock=()=>new
     total_users,active_users,new_users,sessions,engaged_sessions,views,avg_engagement_seconds:active_users>0&&duration!=null?duration/active_users:null,
   })));
   add("acquisition",channels,pair(([d])=>approvedChannels.includes(d)?d:"Other channel","channel"));
-  add("sources",sources,pair(([d])=>safeSource(d),"source"));
+  add("sources",sources,rows=>aggregate(
+    rows,([source,medium])=>JSON.stringify([safeSource(source),safeMedium(medium)]),
+    label=>{const [source,medium]=JSON.parse(label);return {source,medium,sessions:undefined,engaged_sessions:undefined};},
+  ));
   add("device",devices,pair(([d])=>["mobile","desktop","tablet"].includes(d)?d:"other","device"));
   add("campaigns",campaigns,pair(([d])=>campaign.includes(d)?d:null,"campaign"));
   add("trend",trend,rows=>rows.map(({dimensions:[date],metrics:[users,sessions,engaged_sessions,event_count]})=>({date:date.replace(/^(\d{4})(\d\d)(\d\d)$/,"$1-$2-$3"),users,sessions,engaged_sessions,event_count})));
@@ -126,10 +131,20 @@ export async function syncGA4({property,stream,token,fetcher=fetch,clock=()=>new
 }
 
 if(process.argv[1] && import.meta.url===pathToFileURL(process.argv[1]).href){
-  const secret=process.env.GA4_SERVICE_ACCOUNT_JSON;
-  delete process.env.GA4_SERVICE_ACCOUNT_JSON;
-  const token=await readOnlyToken(secret);
-  const data=await syncGA4({property:process.env.GA4_PROPERTY_ID,stream:process.env.GA4_STREAM_ID,token});
+  const preserve = process.argv.includes("--preserve");
+  let data;
+  if (preserve) {
+    const publicSnapshot = "https://falguniranjan-bit.github.io/pixelmerch-cia4/data/ga4-auto.json";
+    const response = await fetch(publicSnapshot + "?restore=" + Date.now(), {signal:AbortSignal.timeout(25000)});
+    if (!response.ok) throw Error("Could not retain the public GA4 snapshot. HTTP " + response.status);
+    data = validateAutomaticGA4(await response.json());
+  } else {
+    const secret=process.env.GA4_SERVICE_ACCOUNT_JSON;
+    delete process.env.GA4_SERVICE_ACCOUNT_JSON;
+    const token=process.env.GA4_ACCESS_TOKEN || await readOnlyToken(secret);
+    delete process.env.GA4_ACCESS_TOKEN;
+    data=await syncGA4({property:process.env.GA4_PROPERTY_ID,stream:process.env.GA4_STREAM_ID,token});
+  }
   await writeFile("public/data/ga4-auto.json",JSON.stringify(data,null,2)+"\n");
-  console.log("Sanitized GA4 snapshot generated successfully.");
+  console.log(preserve ? "Existing public GA4 snapshot retained." : "Sanitized GA4 snapshot generated successfully.");
 }

@@ -1,7 +1,7 @@
 export const reportFields = {
   audience: ["total_users","active_users","new_users","sessions","engaged_sessions","views","avg_engagement_seconds"],
   acquisition: ["channel","source","medium","campaign","sessions","engaged_sessions"],
-  sources: ["source","sessions","engaged_sessions"],
+  sources: ["source","medium","sessions","engaged_sessions"],
   campaigns: ["campaign","sessions","engaged_sessions"],
   device: ["device","sessions","engaged_sessions"],
   funnel: ["stage","users"],
@@ -67,7 +67,7 @@ export function validateReport(type, report) {
     if (primary && !clean[primary]) throw Error("Missing "+primary+" in row "+(i+1)+".");
     if ((clean.date && (!dateOK(clean.date) || clean.date<report.from || clean.date>report.to)) || (clean.engaged_sessions!=null && clean.sessions!=null && clean.engaged_sessions>clean.sessions) || (clean.channel && /^(total|grand total)$/i.test(clean.channel))) throw Error("Check period, engaged-session counts and repeated total rows.");
     if (!fields.some(k=>!strings.has(k) && clean[k]!=null)) throw Error("Every row needs a reported metric.");
-    const identity=type==="acquisition"?JSON.stringify([clean.channel,clean.source,clean.medium,clean.campaign]):JSON.stringify([clean[primary],socialReports.includes(type)?clean.date:null]);
+    const identity=type==="acquisition"?JSON.stringify([clean.channel,clean.source,clean.medium,clean.campaign]):JSON.stringify([clean[primary],type==="sources"?clean.medium:socialReports.includes(type)?clean.date:null]);
     if(seen.has(identity)) throw Error("Duplicate aggregate row.");
     seen.add(identity);
     return clean;

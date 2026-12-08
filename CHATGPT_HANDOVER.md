@@ -1,10 +1,10 @@
 # PixelMerch CIA 4 independent review
 
-The presentation view labels fallback figures once as synthetic web analytics. The owner-reported GA4 Realtime observation is recorded in Data methodology. Genuine reports remain separate.
+The temporary viva web dataset has been removed. Dashboard web metrics require genuine GA4 snapshots or aggregate imports. The owner-reported Realtime observation remains in Data methodology.
 
 ## GA4 reporting · 8 December 2026
 
-The owner verified genuine activity in PixelMerch GA4 Realtime. A scheduled GitHub Actions workflow supports separate processed and 30-minute Realtime aggregates for this stream. The first automatic publication requires the owner’s read-only GA4 property authorization and a securely configured GitHub secret. [Configuration and fallback](docs/AUTOMATIC_GA4_SYNC.md)
+The owner verified genuine activity in PixelMerch GA4 Realtime. A scheduled GitHub Actions workflow supports separate processed and 30-minute Realtime aggregates for this stream. The first automatic publication requires the owner’s read-only GA4 property authorization and GitHub Workload Identity Federation or the fallback secret. [Configuration and fallback](docs/AUTOMATIC_GA4_SYNC.md)
 
 ## Current submission · 7 December 2026
 
