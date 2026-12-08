@@ -34,7 +34,7 @@ export function Cards({ entries, badge }) {
         <div className="bi-kpi" key={k}>
           <span>{k}</span>
           <strong>{v}</strong>
-          <Badge>{badge}</Badge>
+          {badge && <Badge>{badge}</Badge>}
         </div>
       ))}
     </div>

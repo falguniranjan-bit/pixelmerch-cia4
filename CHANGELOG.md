@@ -1,5 +1,7 @@
 # Change history
 
+The presentation view labels fallback figures once as synthetic web analytics. The owner-reported GA4 Realtime observation is recorded in Data methodology. Genuine reports remain separate.
+
 ## 8 December 2026
 
 Added optional scheduled GA4 Data API synchronization, public aggregate snapshots and separate Realtime and processed dashboard panels. Manual CSV remains available.

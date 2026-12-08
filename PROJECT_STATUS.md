@@ -1,5 +1,7 @@
 # PixelMerch release status
 
+The presentation view labels fallback figures once as synthetic web analytics. The owner-reported GA4 Realtime observation is recorded in Data methodology. Genuine reports remain separate.
+
 ## Automatic GA4 reporting · 8 December 2026
 
 The owner confirmed genuine PixelMerch traffic in Google Analytics Realtime. The public dashboard supports a separately authorized, scheduled GA4 Data API snapshot. The first authenticated sync requires the owner to grant access to a read-only service account and configure the repository secret. Manual CSV import and publication remain available. [Setup and fallback](docs/AUTOMATIC_GA4_SYNC.md)

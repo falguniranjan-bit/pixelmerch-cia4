@@ -50,12 +50,13 @@ function summary(social,reports) {
 }
 export function ActualSummary({social=false,state}) {
   const [report,cards]=summary(social,state.published);
+  if(!social&&!state.automatic&&!Object.keys(state.published).length)return <WebDemo compact/>;
   return <><Panel title={social?socialTitle:webTitle} badge="Actual · Published reports">
     <p>{report?period(report)+" · Updated "+report.updatedAt:"Awaiting genuine published "+(social?"Instagram Insights":"PixelMerch GA4 aggregates")+". Reporting period pending."}</p>
     {cards.length>0&&<Cards badge="Actual" entries={cards}/>}
     <a className="bi-link" href={social?"#/analytics/instagram":"#/analytics/actual"}>Open analytics and imports</a>
     <p>{social?"Review reach and interactions by published content format before selecting the next promotion.":"Use the measured acquisition and ordered funnel reports to identify where visitors need clearer navigation or checkout guidance."}</p>
-  </Panel>{!social&&!state.automatic&&!Object.keys(state.published).length&&<WebDemo compact/>}{!social&&<Realtime data={state.automatic} compact/>}</>;
+  </Panel>{!social&&<Realtime data={state.automatic} compact/>}</>;
 }
 
 function Report({type,report,local,automatic}) {
@@ -124,7 +125,7 @@ export function Measured({social=false,state}) {
     }catch(err){M(err.message)}
   }
   return <>
-    {!Object.keys(reports).length&&<Panel title={social?"Awaiting genuine Instagram Insights":"Awaiting genuine PixelMerch GA4 data"} badge="Actual · No reports"><p>Metrics appear after a successful synchronization or publication of an authorized aggregate report. Missing values remain unavailable.</p></Panel>}
+    {social&&!Object.keys(reports).length&&<Panel title="Awaiting genuine Instagram Insights"/>}
     {!social&&!automatic&&!Object.keys(reports).length&&<WebDemo/>}
     {error&&<p role="alert">{error}</p>}
     {!social&&autoError&&<p role="status">{autoError} CSV reports remain available.</p>}
@@ -134,7 +135,7 @@ export function Measured({social=false,state}) {
       {automatic.notices.length>0&&<p>GA4 sampling, thresholding or cardinality limited these reports: {automatic.notices.map(k=>labels[k]).join(", ")}.</p>}
     </Panel>}
     <Panel title="Import an aggregate report">
-      <p>Set the exact reporting window before importing. Browser imports preview immediately. A reviewed snapshot in the public project enables the same data on other devices. Omit visitor identifiers, usernames, private captions, and summary rows mixed with breakdowns.</p>
+      <p>Select the reporting dates and import an aggregate CSV without personal identifiers. Imports preview in this browser.</p>
       <div className="bi-filters">
         <label>Aggregate report type<select value={type} onChange={e=>{T(e.target.value);S({});M("")}}>{types.map(t=><option key={t} value={t}>{labels[t]}</option>)}</select></label>
         <label>Reporting start<input type="date" value={from} onChange={e=>F(e.target.value)}/></label>

@@ -285,6 +285,9 @@ function Methodology() {
     m = metrics(r.sales);
   return (
     <>
+      <Panel title="GA4 tracking verification">
+        <p>The owner observed one active user in the GA4 Realtime console during the integration test. PixelMerch displays synthetic web metrics when genuine reports are unavailable.</p>
+      </Panel>
       <Panel title="Sources and interpretation">
         <Table
           headers={["Classification", "Meaning"]}
