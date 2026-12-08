@@ -1,5 +1,9 @@
 # Change history
 
+## 8 December 2026
+
+Added optional scheduled GA4 Data API synchronization, public aggregate snapshots and separate Realtime and processed dashboard panels. Manual CSV remains available.
+
 ## 1.0.0 — revised CIA 4 analytics, 6 December 2026
 
 Added a historical actual baseline, proposed KPI strategy, actual-versus-projected comparison, editable KPI impact scenarios, and sanitized Instagram publication workflow. The executive overview explains the scenario gap and evidence limits. Preserved the existing storefront, consent adapter, reporting views and CIA 2 data.

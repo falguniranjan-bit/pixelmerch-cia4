@@ -1,5 +1,9 @@
 # PixelMerch CIA 4 independent review
 
+## GA4 reporting · 8 December 2026
+
+The owner verified genuine activity in PixelMerch GA4 Realtime. A scheduled GitHub Actions workflow supports separate processed and 30-minute Realtime aggregates for this stream. The first automatic publication requires the owner’s read-only GA4 property authorization and a securely configured GitHub secret. [Configuration and fallback](docs/AUTOMATIC_GA4_SYNC.md)
+
 ## Current submission · 7 December 2026
 
 The professor-facing dashboard presents actual PixelMerch GA4, actual Instagram Insights and synthetic educational sales independently. Historical CIA 1 and CIA 2 figures provide academic background. The comparison and its simulator were retired. Standalone future planning remains available.

@@ -1,6 +1,13 @@
 name: Deploy PixelMerch to GitHub Pages
 on:
   workflow_dispatch:
+    inputs:
+      skip_ga4_sync:
+        description: Publish manual CSV snapshots without calling GA4
+        type: boolean
+        default: false
+  schedule:
+    - cron: '23 * * * *'
 permissions:
   contents: read
   pages: write
@@ -10,6 +17,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   build:
+    if: github.event_name != 'schedule' || vars.GA4_AUTO_SYNC == 'true'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -19,6 +27,13 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm test
+      - name: Retrieve and sanitize GA4 reports
+        if: vars.GA4_AUTO_SYNC == 'true' && inputs.skip_ga4_sync != true
+        run: node scripts/sync-ga4.mjs
+        env:
+          GA4_PROPERTY_ID: '326562638'
+          GA4_STREAM_ID: '16490289573'
+          GA4_SERVICE_ACCOUNT_JSON: ${{ secrets.GA4_SERVICE_ACCOUNT_JSON }}
       - run: npm run build
         env:
           VITE_GA4_MEASUREMENT_ID: ${{ vars.VITE_GA4_MEASUREMENT_ID }}

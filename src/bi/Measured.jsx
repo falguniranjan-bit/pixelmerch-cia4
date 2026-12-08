@@ -1,11 +1,11 @@
 import React,{useEffect,useState} from "react";
 import Papa from "papaparse";
-import {reportFields,socialReports,mapRow,validateReport,validateSnapshot,funnelKPIs,percentage,interactions} from "./measured.js";
+import {reportFields,socialReports,mapRow,validateReport,validateSnapshot,validateAutomaticGA4,funnelKPIs,percentage,interactions} from "./measured.js";
 import {Panel,Table,Cards,Bars,Plot,num,pct,readLocal,writeLocal} from "./ui.jsx";
 
 export const webTitle="Actual Web Analytics · PixelMerch GA4";
 export const socialTitle="Actual Social Media Analytics · Instagram Insights";
-const labels={audience:"Audience overview",acquisition:"Traffic acquisition",device:"Device categories",funnel:"Ordered user funnel",trend:"Daily web trends",events:"Storefront event activity",products:"Product views",account:"Account activity",post:"Post performance",reel:"Reel performance"};
+const labels={audience:"Audience overview",acquisition:"Traffic acquisition",sources:"Traffic sources",campaigns:"Campaign acquisition",device:"Device categories",funnel:"Ordered user funnel",trend:"Daily web trends",events:"Storefront event activity",products:"Product views",account:"Account activity",post:"Post performance",reel:"Reel performance"};
 const fileName=social=>social?"instagram-insights.json":"ga4-aggregate.json";
 const sourceName=social=>social?"PixelMerch Instagram":"PixelMerch GA4";
 const readable=k=>k.replaceAll("_"," ").replace(/^./,x=>x.toUpperCase());
@@ -13,19 +13,32 @@ const readable=k=>k.replaceAll("_"," ").replace(/^./,x=>x.toUpperCase());
 export function useMeasured(social=false) {
   const name=fileName(social);
   const [published,P]=useState(null),[local,L]=useState(()=>readLocal(name,{}));
-  const [error,E]=useState("");
+  const [automatic,A]=useState(null),[error,E]=useState(""),[autoError,AE]=useState("");
   useEffect(()=>{
     const abort=new AbortController();
     fetch(import.meta.env.BASE_URL+"data/"+name,{signal:abort.signal})
       .then(r=>{if(!r.ok)throw Error("Published snapshot is unavailable.");return r.json()})
       .then(r=>P(validateSnapshot(r,social)))
       .catch(e=>{if(e.name!=="AbortError")E(e.message)});
+    if(!social)fetch(import.meta.env.BASE_URL+"data/ga4-auto.json",{signal:abort.signal,cache:"no-cache"})
+      .then(r=>{if(!r.ok)throw Error("Automatic GA4 snapshot is unavailable.");return r.json();})
+      .then(r=>A(validateAutomaticGA4(r))).catch(e=>{if(e.name!=="AbortError")AE(e.message)});
     return ()=>abort.abort();
   },[name,social]);
   function save(next){writeLocal(name,next);L(next)}
-  return {published:published||{},local,reports:{...published,...local},save,error};
+  const publicReports={...published,...automatic?.reports};
+  return {published:publicReports,automatic,manualPublished:published||{},local,reports:{...publicReports,...local},save,error,autoError};
 }
 const period=r=>r.from+" to "+r.to;
+function Realtime({data,compact=false}){
+  const r=data?.realtime;
+  if(!r)return null;
+  return <Panel title="GA4 Realtime snapshot" badge="Actual · 30-minute window">
+    <p>{r.from} to {r.to} (UTC). Scheduled snapshots show activity as of the last sync.</p>
+    <Cards badge="Realtime" entries={[["Active users",num(r.activeUsers)],["Views",num(r.views)],["Events",num(r.eventCount)]]}/>
+    {!compact&&r.events.length>0&&<Table headers={["Event","Count"]} rows={r.events} format={{1:num}} name="ga4-realtime-events"/>}
+  </Panel>;
+}
 function summary(social,reports) {
   if(social){
     const latest=[...(reports.account?.rows||[])].sort((a,b)=>b.date.localeCompare(a.date))[0];
@@ -36,37 +49,37 @@ function summary(social,reports) {
 }
 export function ActualSummary({social=false,state}) {
   const [report,cards]=summary(social,state.published);
-  return <Panel title={social?socialTitle:webTitle} badge="Actual · Published reports">
+  return <><Panel title={social?socialTitle:webTitle} badge="Actual · Published reports">
     <p>{report?period(report)+" · Updated "+report.updatedAt:"Awaiting genuine published "+(social?"Instagram Insights":"PixelMerch GA4 aggregates")+". Reporting period pending."}</p>
     {cards.length>0&&<Cards badge="Actual" entries={cards}/>}
     <a className="bi-link" href={social?"#/analytics/instagram":"#/analytics/actual"}>Open analytics and imports</a>
     <p>{social?"Review reach and interactions by published content format before selecting the next promotion.":"Use the measured acquisition and ordered funnel reports to identify where visitors need clearer navigation or checkout guidance."}</p>
-  </Panel>;
+  </Panel>{!social&&<Realtime data={state.automatic} compact/>}</>;
 }
 
-function Report({type,report,local}) {
+function Report({type,report,local,automatic}) {
   const fields=reportFields[type].filter(k=>report.rows.some(r=>r[k]!=null));
   const renderRows=report.rows.map((r)=>{
     const row=fields.map(k=>r[k]);
-    if(type==="audience"||type==="acquisition"||type==="device"||type==="trend")row.push(percentage(r.engaged_sessions,r.sessions));
+    if(["audience","acquisition","sources","campaigns","device","trend"].includes(type))row.push(percentage(r.engaged_sessions,r.sessions));
     if(type==="post"||type==="reel")row.push(percentage(interactions(r),r.reach));
     return row;
   });
-  const engagement=["audience","acquisition","device","trend","post","reel"].includes(type);
+  const engagement=["audience","acquisition","sources","campaigns","device","trend","post","reel"].includes(type);
   const headers=fields.map(readable);
   if(engagement) headers.push(["post","reel"].includes(type)?"Interactions / reach (%)":"Engaged sessions / sessions (%)");
   const formats=engagement?{[headers.length-1]:pct}:{};
   if(fields.includes("thumbnail")) formats[fields.indexOf("thumbnail")]=v=>v?<img src={v} alt="Published content thumbnail" width="72"/>:"Unavailable";
-  const chartMetric={acquisition:"sessions",device:"sessions",events:"event_count",products:"views",post:"reach",reel:"reach"}[type];
+  const chartMetric={acquisition:"sessions",sources:"sessions",campaigns:"sessions",device:"sessions",events:"event_count",products:"views",post:"reach",reel:"reach"}[type];
   const group=new Map();
   if(chartMetric)report.rows.forEach(row=>{
-    const label=row.channel||row.device||row.event_name||row.sku||row.title;
+    const label=row.channel||row.source||row.campaign||row.device||row.event_name||row.sku||row.title;
     if(row[chartMetric]!=null)group.set(label,(group.get(label)||0)+row[chartMetric]);
   });
   const ranking=[...group].sort((a,b)=>b[1]-a[1]).slice(0,8);
   const timeMetric=type==="trend"?"sessions":type==="account"?"reach":null;
   const points=timeMetric?report.rows.filter(r=>r[timeMetric]!=null).sort((a,b)=>a.date.localeCompare(b.date)).map(r=>[r.date,r[timeMetric]]):[];
-  return <Panel title={labels[type]} badge={local?"Actual · Browser-local import":"Actual · Published snapshot"}>
+  return <Panel title={labels[type]} badge={local?"Actual · Browser-local import":automatic?"Actual · GA4 processed":"Actual · Published snapshot"}>
     <p>{period(report)} · {report.rows.length} aggregate rows · Updated {report.updatedAt}</p>
     {type==="funnel"&&<Cards badge="Ordered GA4 users" entries={funnelKPIs(report).map(([label,value])=>[label,pct(value)])}/>}
     {ranking.length>0&&<Bars rows={ranking}/>}
@@ -80,7 +93,7 @@ function Report({type,report,local}) {
 export function Measured({social=false,state}) {
   const types=Object.keys(reportFields).filter(k=>socialReports.includes(k)===social);
   const [type,T]=useState(types[0]),[from,F]=useState(""),[to,U]=useState(""),[entry,S]=useState({}),[msg,M]=useState("");
-  const {reports,local,published,save,error}=state;
+  const {reports,local,manualPublished,automatic,save,error,autoError}=state;
   function store(rows,append=false) {
     const existing=local[type];
     if(append && existing && (existing.from!==from||existing.to!==to))throw Error("Use the saved reporting window when appending manual entries.");
@@ -103,15 +116,21 @@ export function Measured({social=false,state}) {
   }
   function exportSnapshot() {
     try {
-      const snapshot={source:sourceName(social),reports:{...published,...local}};
+      const snapshot={source:sourceName(social),reports:{...manualPublished,...local}};
       validateSnapshot(snapshot,social);
       download(fileName(social),JSON.stringify(snapshot,null,2),"application/json");
       M("Snapshot downloaded. Review dates, captions and dimensions for private information before approving publication.");
     }catch(err){M(err.message)}
   }
   return <>
-    {!Object.keys(reports).length&&<Panel title={social?"Awaiting genuine Instagram Insights":"Awaiting genuine PixelMerch GA4 data"} badge="Actual · No reports"><p>Metrics appear after an authorized aggregate report is imported or published. Missing values remain unavailable.</p></Panel>}
+    {!Object.keys(reports).length&&<Panel title={social?"Awaiting genuine Instagram Insights":"Awaiting genuine PixelMerch GA4 data"} badge="Actual · No reports"><p>Metrics appear after a successful synchronization or publication of an authorized aggregate report. Missing values remain unavailable.</p></Panel>}
     {error&&<p role="alert">{error}</p>}
+    {!social&&autoError&&<p role="status">{autoError} CSV reports remain available.</p>}
+    {!social&&<Realtime data={automatic}/>}
+    {automatic&&<Panel title="GA4 processed reporting period" badge="Actual · GA4 Data API">
+      <p>{period(automatic)} in the property time zone. Last successful sync {automatic.updatedAt} (UTC). Average engagement time uses foreground engagement seconds per active user. Daily user counts can overlap.</p>
+      {automatic.notices.length>0&&<p>GA4 sampling, thresholding or cardinality limited these reports: {automatic.notices.map(k=>labels[k]).join(", ")}.</p>}
+    </Panel>}
     <Panel title="Import an aggregate report">
       <p>Set the exact reporting window before importing. Browser imports preview immediately. A reviewed snapshot in the public project enables the same data on other devices. Omit visitor identifiers, usernames, private captions, and summary rows mixed with breakdowns.</p>
       <div className="bi-filters">
@@ -129,6 +148,6 @@ export function Measured({social=false,state}) {
       </form>}
       <p role="status">{msg}</p>
     </Panel>
-    {Object.entries(reports).map(([k,r])=><Report key={k} type={k} report={r} local={!!local[k]}/>)}
+    {Object.entries(reports).map(([k,r])=><Report key={k} type={k} report={r} local={!!local[k]} automatic={!!automatic?.reports[k]}/>)}
   </>;
 }

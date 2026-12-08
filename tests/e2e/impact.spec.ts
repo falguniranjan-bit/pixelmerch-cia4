@@ -1,5 +1,21 @@
 import { test, expect } from "@playwright/test";
 
+test("public GA4 snapshot distinguishes processed and Realtime metrics", async ({page})=>{
+  const from="2026-11-10", to="2026-12-07", updatedAt="2026-12-08T12:00:00.000Z";
+  await page.route("**/data/ga4-auto.json",route=>route.fulfill({json:{
+    source:"PixelMerch GA4 Data API",from,to,updatedAt,notices:[],
+    reports:{audience:{from,to,updatedAt,rows:[{sessions:20,engaged_sessions:11,total_users:18}]}},
+    realtime:{from:"2026-12-08T11:30:00.000Z",to:updatedAt,activeUsers:3,views:7,eventCount:12,events:[["page_view",7]]},
+  }}));
+  await page.goto("/#/analytics");
+  await expect(page.getByText("55%",{exact:true})).toBeVisible();
+  await expect(page.getByRole("heading",{name:"GA4 Realtime snapshot"})).toBeVisible();
+  await page.goto("/#/analytics/actual");
+  await expect(page.getByRole("heading",{name:"GA4 processed reporting period"})).toBeVisible();
+  await expect(page.getByRole("cell",{name:"page_view",exact:true})).toBeVisible();
+  await expect(page.getByText("Actual · GA4 processed",{exact:true})).toBeVisible();
+});
+
 test("actual reports await genuine data and valid aggregate CSV previews locally", async ({page})=>{
   await page.goto("/#/analytics/actual");
   await expect(page.getByRole("heading",{name:"Awaiting genuine PixelMerch GA4 data"})).toBeVisible();

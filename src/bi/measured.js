@@ -1,6 +1,8 @@
 export const reportFields = {
   audience: ["total_users","active_users","new_users","sessions","engaged_sessions","views","avg_engagement_seconds"],
   acquisition: ["channel","source","medium","campaign","sessions","engaged_sessions"],
+  sources: ["source","sessions","engaged_sessions"],
+  campaigns: ["campaign","sessions","engaged_sessions"],
   device: ["device","sessions","engaged_sessions"],
   funnel: ["stage","users"],
   trend: ["date","users","sessions","engaged_sessions","event_count"],
@@ -42,7 +44,7 @@ export function validateReport(type, report) {
       report.from>report.to || typeof report.updatedAt!=="string" || !Number.isFinite(Date.parse(report.updatedAt)) ||
       !Array.isArray(report.rows) || !report.rows.length || report.rows.length>2000)
     throw Error("Provide valid report dates and 1–2,000 aggregate rows.");
-  const primary={acquisition:"channel",device:"device",funnel:"stage",trend:"date",events:"event_name",products:"sku",account:"date",post:"title",reel:"title"}[type];
+  const primary={acquisition:"channel",sources:"source",campaigns:"campaign",device:"device",funnel:"stage",trend:"date",events:"event_name",products:"sku",account:"date",post:"title",reel:"title"}[type];
   const seen=new Set();
   const rows=report.rows.map((row,i)=>{
     if (!row || Array.isArray(row) || Object.keys(row).some(k=>!fields.includes(k))) throw Error("Unexpected report field.");
@@ -99,3 +101,18 @@ export function funnelKPIs(report) {
   ];
 }
 export const interactions=row=>row.interactions ?? (["likes","comments","shares","saves"].every(k=>row[k]!=null)?row.likes+row.comments+row.shares+row.saves:null);
+
+export function validateAutomaticGA4(data) {
+  const count = n => n === null || (Number.isSafeInteger(n) && n >= 0);
+  const instant = x => typeof x === "string" && Number.isFinite(Date.parse(x)) && new Date(x).toISOString() === x;
+  if (data === null) return null;
+  const r=data?.realtime;
+  if(data?.source!=="PixelMerch GA4 Data API" || !instant(data.updatedAt) || !dateOK(data.from) || !dateOK(data.to) ||
+    data.from>data.to || !data.reports || !r || !instant(r.from) || !instant(r.to) || r.to!==data.updatedAt ||
+    Date.parse(r.to)-Date.parse(r.from)!==1800000 || ![r.activeUsers,r.views,r.eventCount].every(count) ||
+    !Array.isArray(r.events) || r.events.some(row=>!Array.isArray(row)||row.length!==2||!/^[a-z][a-z0-9_]{0,39}$/.test(row[0])||!count(row[1])||row[1]===null) ||
+    !Array.isArray(data.notices) || data.notices.some(type=>!Object.hasOwn(reportFields,type))) throw Error("Invalid automatic GA4 snapshot.");
+  const reports=validateSnapshot({source:"PixelMerch GA4",reports:data.reports});
+  if(Object.values(reports).some(report=>report.from!==data.from||report.to!==data.to||report.updatedAt!==data.updatedAt)) throw Error("Inconsistent automatic GA4 report dates.");
+  return {source:data.source,updatedAt:data.updatedAt,from:data.from,to:data.to,reports,realtime:r,notices:data.notices};
+}

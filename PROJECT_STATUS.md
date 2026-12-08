@@ -1,5 +1,9 @@
 # PixelMerch release status
 
+## Automatic GA4 reporting · 8 December 2026
+
+The owner confirmed genuine PixelMerch traffic in Google Analytics Realtime. The public dashboard supports a separately authorized, scheduled GA4 Data API snapshot. The first authenticated sync requires the owner to grant access to a read-only service account and configure the repository secret. Manual CSV import and publication remain available. [Setup and fallback](docs/AUTOMATIC_GA4_SYNC.md)
+
 Version 1.0.0. Latest development date 7 December 2026. The dashboard presents actual PixelMerch GA4, actual Instagram Insights and synthetic educational sales independently. The local pre-audit backup SHA-256 is 272043C38F4F8D96B8CE792A77AD3F2ECF5F2A4B02254C4BE40A6ACB828C25FD.
 
 | Area | Evidence-backed state |
