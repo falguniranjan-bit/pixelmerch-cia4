@@ -160,3 +160,21 @@ test("funnel device filter updates the comparison", async ({ page }) => {
     page.getByRole("cell", { name: "Tablet", exact: true }),
   ).toHaveCount(0);
 });
+
+test("lifestyle discovery and the KPI rationale work on mobile", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/");
+  await page.getByRole("link", { name: /Everyday For wherever/ }).click();
+  await expect(page.getByRole("heading", { name: "Everyday essentials", exact: true })).toBeVisible();
+  await expect(page.locator(".product-card")).toHaveCount(5);
+  await page.goto("/#/product/backpack");
+  const add = page.getByRole("button", { name: "Add to cart", exact: true });
+  await expect(add).toBeInViewport();
+  await page.getByRole("link", { name: "Explore this bundle" }).click();
+  await expect(page.locator(".bundle-card").first().getByRole("heading", { name: "Work Essentials" })).toBeVisible();
+  await page.goto("/#/analytics/design-rationale");
+  await expect(page.getByRole("heading", { name: "KPI Design Rationale" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Guest demo checkout" })).toBeVisible();
+  await expect(page.getByText(/75% checkout completion and 7.8%/)).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+});

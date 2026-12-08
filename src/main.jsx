@@ -155,7 +155,7 @@ function Footer() {
         <div className="foot-grid">
           <div>
             <Logo />
-            <p>Everyday Essentials. Digitally Inspired.</p>
+            <p>Everyday Essentials. Elevated.</p>
           </div>
           <div>
             <h3>Store</h3>
@@ -295,7 +295,7 @@ function App() {
     shop: <Shop key={hash} params={params} />,
     product: <Detail key={id} id={id} moveSaved={params.get("from") === "wishlist"} />,
     collections: <Collections />,
-    bundles: <Bundles />,
+    bundles: <Bundles kit={params.get("kit")} />,
     wishlist: <Wishlist />,
     cart: <Cart />,
     checkout: <Checkout />,

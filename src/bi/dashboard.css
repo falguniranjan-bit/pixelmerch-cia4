@@ -520,3 +520,23 @@
     max-width: 100%;
   }
 }
+
+.design-evidence figure { min-width: 0; margin: 0; }
+.design-evidence img {
+  display: block;
+  width: 100%;
+  height: clamp(170px, 28vw, 320px);
+  object-fit: contain;
+  background: #f5f1e8;
+  border: 1px solid #ded9cf;
+}
+.design-evidence figcaption { padding-block: 6px; font-size: 0.85rem; }
+.design-evidence figcaption a { text-decoration: underline; }
+.design-rationale {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(255px, 100%), 1fr));
+  gap: 16px;
+  margin: 0;
+}
+.design-rationale dt { font-weight: 700; }
+.design-rationale dd { margin: 5px 0 0; }

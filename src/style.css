@@ -1122,3 +1122,109 @@ main:focus {
   border-radius: 5px;
   font-size: .8rem;
 }
+
+/* PixelMerch storefront editorial theme */
+#root:has(> #content) {
+  --store-ink: #151515;
+  --store-paper: #f5f1e8;
+  --store-accent: #ff6333;
+  --store-sage: #dadfd5;
+  background: var(--store-paper);
+  color: var(--store-ink);
+}
+#root:has(> #content) :focus-visible { outline-color: #a5361a; }
+#root > header { background: #f5f1e8; border-color: #d7d0c3; }
+#root > .announcement,
+#root > footer { background: #151515; color: #f5f1e8; }
+#root > .announcement :is(b, svg) { color: #ff9979; }
+#root > header .navwrap nav a.active { color: #9a341c; }
+#root > header .navwrap nav a.active::after { background: #a5361a; }
+#content .hero {
+  min-height: clamp(440px, 42vw, 650px);
+  height: auto;
+  background: var(--store-ink);
+  color: var(--store-paper);
+}
+#content .hero-img {
+  inset: 0 0 0 auto;
+  width: 50%;
+  height: 100%;
+  object-position: center;
+}
+#content .heroinner { padding-block: 52px; }
+#content .hero h1,
+#content .section-heading h2,
+#content .page h1 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 500;
+  letter-spacing: -0.055em;
+}
+#content .hero h1 { font-size: clamp(3.15rem, 5.5vw, 6.6rem); max-width: 47%; }
+#content .hero h1 em { color: #ff9979; font-style: italic; }
+#content .hero-label,
+#content .hero p { color: #eae3d7; }
+#content .hero-label i { background: var(--store-accent); }
+#content .hero .outline-light { background: transparent; border-color: #a8a199; }
+#root :is(#content, .drawer) .violet {
+  background: var(--store-accent, #ff6333);
+  color: #151515;
+}
+#root :is(#content, .drawer) .violet:hover { background: #ff9877; }
+#content :is(.kicker, .text-link, .plain, .crumb) { color: #96331c; }
+#content :is(.perks, .bundle-feature, .profile) { background: var(--store-sage); }
+#content .section { padding-top: clamp(40px, 6vw, 90px); }
+#content .product-card { background: #fffaf2; border-color: #e1d8c8; }
+#content .photo { border-radius: 0; }
+.lifestyle-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(10px, 2vw, 26px);
+}
+.lifestyle-grid a {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  border: 1px solid #d7d0c3;
+  background: #fffaf2;
+}
+.lifestyle-grid img { width: 100%; aspect-ratio: 2 / 1; object-fit: cover; }
+.lifestyle-grid a:hover h3 { text-decoration: underline; text-underline-offset: 4px; }
+.lifestyle-grid a div { padding: clamp(10px, 2vw, 24px); }
+.lifestyle-grid p { margin-top: 4px; font-size: 0.9rem; }
+.product-kit { margin-block: 16px; padding: 16px; background: var(--store-sage); }
+.checkout-steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  list-style: none;
+  padding: 0;
+  font-size: 0.9rem;
+}
+.checkout-steps a { text-decoration: underline; }
+.checkout-steps [aria-current] { font-weight: 750; color: #96331c; }
+.checkout-note { margin-bottom: 18px; }
+.checkout-summary { position: sticky; top: 16px; align-self: start; }
+#root > header .navicons :is(button, a) { min-width: 44px; min-height: 44px; }
+@media (max-width: 700px) {
+  #content .hero { display: grid; min-height: 0; }
+  #content .hero-img { position: relative; inset: auto; order: 2; width: 100%; height: 235px; object-position: center 48%; }
+  #content .hero::after { content: none; }
+  #content .heroinner { padding-block: 28px; }
+  #content .hero h1 { max-width: none; font-size: clamp(2.75rem, 10vw, 4rem); }
+  .lifestyle-grid p { font-size: 0.76rem; }
+  #content .detail-photo { max-height: 345px; }
+  #content .detail .product-actions {
+    position: fixed;
+    z-index: 3;
+    inset: auto 0 0;
+    gap: 8px;
+    flex-wrap: nowrap;
+    margin: 0;
+    padding: 9px 5.5% max(9px, env(safe-area-inset-bottom));
+    background: var(--store-paper);
+    box-shadow: 0 -1px 0 #d7d0c3;
+  }
+  .product-actions > :first-child { flex: 1; }
+  #root:has(.product-actions) > footer { padding-bottom: 80px; }
+  #root:has(> .consent) .product-actions { position: static; padding-inline: 0; box-shadow: none; }
+  .checkout-summary { position: static; }
+}

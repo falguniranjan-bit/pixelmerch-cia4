@@ -49,6 +49,7 @@ import Market from "./Market.jsx";
 import { Monitor, importedStages } from "./Monitor.jsx";
 import { HistoricalActual, Strategy } from "./Impact.jsx";
 import { ActualSummary, Measured, useMeasured } from "./Measured.jsx";
+import DesignRationale from "./DesignRationale.jsx";
 import "./dashboard.css";
 const pages = [
   [
@@ -60,6 +61,7 @@ const pages = [
   ["actual", "Actual Web Analytics", Database, "View published PixelMerch GA4 reports or import an aggregate CSV."],
   ["instagram", "Actual Instagram Insights", MessagesSquare, "Review genuine, sanitized account, post and reel aggregates."],
   ["historical-actual", "Historical actual performance", Database, "Google Merchandise Store GA4 figures supplied in CIA 1."],
+  ["design-rationale", "KPI Design Rationale", Layers3, "Storefront evidence, design decisions and KPI measurement."],
   ["kpi-strategy", "Proposed KPI strategy", Gauge, "Historical problems, implemented features and proposed outcomes."],
   [
     "funnel",
@@ -449,6 +451,8 @@ export default function Dashboard() {
             <Overview web={web} instagram={instagram} />
           ) : id === "historical-actual" ? (
             <HistoricalActual />
+          ) : id === "design-rationale" ? (
+            <DesignRationale />
           ) : id === "kpi-strategy" ? (
             <Strategy />
           ) : id === "instagram" ? (

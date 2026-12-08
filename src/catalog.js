@@ -141,6 +141,11 @@ export const categories = [
   "Campus essentials",
   "Work essentials",
 ];
+export const lifestyles = [
+  { name: "Campus", category: "Campus essentials", image: "notebook", description: "From first class to last deadline" },
+  { name: "Work", category: "Work essentials", image: "backpack", description: "From the commute to the desk" },
+  { name: "Everyday", category: "Everyday essentials", image: "bottle", description: "For wherever the day goes" },
+];
 export const imagePath = (id) => "./images/" + id + ".webp";
 export const money = (cents) =>
   new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" }).format(
@@ -167,7 +172,8 @@ export function filterProducts({
         (category === "Campus essentials" &&
           ["tee", "bottle", "notebook", "tote"].includes(p.id)) ||
         (category === "Work essentials" &&
-          ["backpack", "mug", "notebook"].includes(p.id))),
+          ["backpack", "mug", "notebook"].includes(p.id)) ||
+        (category === "Everyday essentials" && ["bottle", "tee", "tote", "cap", "hoodie"].includes(p.id))),
   );
   if (sort === "Price: low to high") list.sort((a, b) => a.price - b.price);
   if (sort === "Price: high to low") list.sort((a, b) => b.price - a.price);

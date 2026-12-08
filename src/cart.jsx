@@ -209,7 +209,13 @@ export function Checkout() {
   return (
     <section className="wrap page">
       <span className="kicker">DEMONSTRATION ORDER</span>
-      <h1>Checkout</h1>
+      <h1>Guest checkout</h1>
+      <ol className="checkout-steps" aria-label="Checkout progress">
+        <li><a href="#/cart">1. Cart</a></li>
+        <li aria-current="step">2. Review order</li>
+        <li>3. Confirmation</li>
+      </ol>
+      <p className="checkout-note">Educational simulation. No account, payment or personal details required.</p>
       <div className="cart-layout">
         <div>
           <div className="profile">
@@ -225,7 +231,7 @@ export function Checkout() {
           </div>
           <Lines lines={lines} />
         </div>
-        <div className="summary">
+        <div className="summary checkout-summary">
           <h2>Review order</h2>
           <Summary t={totals(lines, couponCode)} code={couponCode} />
           <button className="btn violet fill" onClick={finish}>

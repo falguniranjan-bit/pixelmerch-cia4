@@ -1,5 +1,9 @@
 # PixelMerch CIA 4 independent review
 
+## KPI-driven storefront redesign · 8 December 2026
+
+Editorial storefront, lifestyle discovery, mobile cart actions and guest checkout progress are linked to historical KPI findings in Merch Intelligence. Existing GA4 identifiers, consent, commerce events, published snapshots and CSV imports are preserved. See [design rationale and measurement boundary](docs/STOREFRONT_REDESIGN.md).
+
 The temporary viva web dataset has been removed. Dashboard web metrics require genuine GA4 snapshots or aggregate imports. The owner-reported Realtime observation remains in Data methodology.
 
 ## GA4 reporting · 8 December 2026

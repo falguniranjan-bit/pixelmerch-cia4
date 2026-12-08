@@ -28,7 +28,7 @@ const storefrontPages = new Set(["", "shop", "collections", "bundles", "wishlist
 const campaignValues = {
   utm_source: /^(instagram|facebook|whatsapp|social|email|newsletter|google|direct)$/i,
   utm_medium: /^(social|organic_social|paid_social|organic|cpc|email|referral|messaging)$/i,
-  utm_campaign: /^(pixel_launch|campus_essentials|bundle_save|work_smarter|website_launch)$/i,
+  utm_campaign: /^(pixel_launch|campus_essentials|bundle_save|work_smarter|website_launch|redesign_qa)$/i,
   utm_content: /^(post_[1-9][0-9]?|reel_[1-9][0-9]?|carousel_kit_01|brand_reel|college_bag_reel|anatomy_carousel|campus_bundle|three_lifestyles|checkout_reel|bio|profile|story|reel|carousel|feed)$/i,
 };
 export function trackingContext(href, referrer = "") {

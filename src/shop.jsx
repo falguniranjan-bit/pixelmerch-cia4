@@ -23,6 +23,7 @@ import {
   bundles,
   individualTotal,
   categories,
+  lifestyles,
   imagePath,
   money,
   filterProducts,
@@ -110,8 +111,9 @@ export function Home() {
       <section className="hero">
         <img
           className="hero-img"
-          src={imagePath("hero")}
-          alt="PixelMerch backpack, bottle and apparel styled together in the studio"
+          src={imagePath("backpack")}
+          fetchPriority="high"
+          alt="PixelMerch backpack"
         />
         <div className="heroinner">
           <span className="hero-label">
@@ -120,7 +122,7 @@ export function Home() {
           <h1>
             Everyday essentials.
             <br />
-            <em>Digitally inspired.</em>
+            <em>Elevated.</em>
           </h1>
           <p>
             Apparel, drinkware and carry goods designed for life
@@ -153,6 +155,17 @@ export function Home() {
           </div>
         ))}
       </div>
+      <section className="wrap section">
+        <div className="section-heading"><h2>Shop by lifestyle</h2></div>
+        <div className="lifestyle-grid">
+          {lifestyles.map(({name, category, image, description}) => (
+            <a key={name} href={link("shop?category=" + encodeURIComponent(category))}>
+              <Pic id={image} alt="" loading="lazy" />
+              <div><h3>{name}</h3><p>{description}</p></div>
+            </a>
+          ))}
+        </div>
+      </section>
       <section className="wrap section">
         <div className="section-heading">
           <div>
@@ -285,7 +298,7 @@ export function Shop({ params }) {
           Collection
           <select value={category} onChange={(e) => C(e.target.value)}>
             <option value="">All collections</option>
-            {categories.map((c) => (
+            {[...categories, lifestyles[2].category].map((c) => (
               <option key={c}>{c}</option>
             ))}
           </select>
@@ -428,6 +441,7 @@ export function Detail({ id, moveSaved }) {
     [v, V] = useState({ color: p?.colors[0] }),
     [n, N] = useState(1),
     [error, E] = useState("");
+  const recommended = bundles.find((b) => b.items.includes(id));
   if (!p)
     return (
       <Empty
@@ -470,7 +484,7 @@ export function Detail({ id, moveSaved }) {
               onChange={(e) => N(Number(e.target.value))}
             />
           </label>
-          <div className="actions">
+          <div className="actions product-actions">
             <button
               className="btn violet"
               onClick={() => {
@@ -501,9 +515,13 @@ export function Detail({ id, moveSaved }) {
               after discounts. This academic store simulates fulfilment.
             </p>
           </details>
-          <a className="text-link" href={link("bundles")}>
-            Explore bundle savings
-          </a>
+          {recommended ? (
+            <div className="product-kit">
+              <h3>{recommended.name}</h3>
+              <p>{money(recommended.price)} · Save {money(individualTotal(recommended) - recommended.price)} versus buying separately.</p>
+              <a className="text-link" href={link("bundles?kit=" + recommended.id)}>Explore this bundle</a>
+            </div>
+          ) : <a className="text-link" href={link("bundles")}>Explore bundle savings</a>}
         </div>
       </div>
       <h2>Related essentials</h2>
@@ -580,7 +598,9 @@ function BundleCard({ b }) {
     </article>
   );
 }
-export function Bundles() {
+export function Bundles({ kit }) {
+  const featured = bundles.find((b) => b.id === kit);
+  const ordered = featured ? [featured, ...bundles.filter((b) => b !== featured)] : bundles;
   return (
     <section className="wrap page">
       <span className="kicker">CURATED SETS</span>
@@ -589,7 +609,7 @@ export function Bundles() {
         Pick your colours and sizes. Each kit includes its own bundle discount.
       </p>
       <div className="bundle-grid">
-        {bundles.map((b) => (
+        {ordered.map((b) => (
           <BundleCard key={b.id} b={b} />
         ))}
       </div>
@@ -644,7 +664,7 @@ export function Info({ privacy = false }) {
         </>
       ) : (
         <>
-          <h2>Everyday Essentials. Digitally Inspired.</h2>
+          <h2>Everyday Essentials. Elevated.</h2>
           <p>
             PixelMerch designs affordable lifestyle essentials for students,
             young professionals and technology enthusiasts. The collection pairs

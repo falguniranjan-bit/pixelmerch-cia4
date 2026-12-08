@@ -84,7 +84,7 @@ export async function syncGA4({property,stream,token,fetcher=fetch,clock=()=>new
     if(!response.ok)throw Error("GA4 "+endpoint+" returned HTTP "+response.status+". Check API activation, property access and stream configuration.");
     return response.json();
   }
-  const campaign=["pixel_launch","campus_essentials","bundle_save","work_smarter","website_launch"];
+  const campaign=["pixel_launch","campus_essentials","bundle_save","work_smarter","website_launch","redesign_qa"];
   const selectedEvents={andGroup:{expressions:[streamFilter,filter("eventName",eventNames)]}};
   const selectedCampaigns={andGroup:{expressions:[streamFilter,filter("sessionCampaignName",campaign)]}};
   const [audience,channels,sources,devices,trend,events,campaigns,recent,recentEvents]=await Promise.all([
