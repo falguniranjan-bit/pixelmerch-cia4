@@ -2,6 +2,7 @@ import React,{useEffect,useState} from "react";
 import Papa from "papaparse";
 import {reportFields,socialReports,mapRow,validateReport,validateSnapshot,validateAutomaticGA4,funnelKPIs,percentage,interactions} from "./measured.js";
 import {Panel,Table,Cards,Bars,Plot,num,pct,readLocal,writeLocal} from "./ui.jsx";
+import {WebDemo} from "./WebDemo.jsx";
 
 export const webTitle="Actual Web Analytics · PixelMerch GA4";
 export const socialTitle="Actual Social Media Analytics · Instagram Insights";
@@ -54,7 +55,7 @@ export function ActualSummary({social=false,state}) {
     {cards.length>0&&<Cards badge="Actual" entries={cards}/>}
     <a className="bi-link" href={social?"#/analytics/instagram":"#/analytics/actual"}>Open analytics and imports</a>
     <p>{social?"Review reach and interactions by published content format before selecting the next promotion.":"Use the measured acquisition and ordered funnel reports to identify where visitors need clearer navigation or checkout guidance."}</p>
-  </Panel>{!social&&<Realtime data={state.automatic} compact/>}</>;
+  </Panel>{!social&&!state.automatic&&!Object.keys(state.published).length&&<WebDemo compact/>}{!social&&<Realtime data={state.automatic} compact/>}</>;
 }
 
 function Report({type,report,local,automatic}) {
@@ -124,6 +125,7 @@ export function Measured({social=false,state}) {
   }
   return <>
     {!Object.keys(reports).length&&<Panel title={social?"Awaiting genuine Instagram Insights":"Awaiting genuine PixelMerch GA4 data"} badge="Actual · No reports"><p>Metrics appear after a successful synchronization or publication of an authorized aggregate report. Missing values remain unavailable.</p></Panel>}
+    {!social&&!automatic&&!Object.keys(reports).length&&<WebDemo/>}
     {error&&<p role="alert">{error}</p>}
     {!social&&autoError&&<p role="status">{autoError} CSV reports remain available.</p>}
     {!social&&<Realtime data={automatic}/>}
